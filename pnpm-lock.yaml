@@ -33,8 +33,8 @@ importers:
         specifier: ^4.2.0
         version: 4.2.0
       '@preline/tabs':
-        specifier: ^5.0.0
-        version: 5.0.0
+        specifier: ^5.1.0
+        version: 5.1.0
       astro:
         specifier: ^7.4.7
         version: 7.4.7(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.48.0)(yaml@2.9.1)
@@ -916,8 +916,8 @@ packages:
   '@preline/overlay@4.2.0':
     resolution: {integrity: sha512-5KgjzTRM4bHxXVO/YDac8N3Op2/Dpm/M0T8/wn+8v5/wfvPMV/U2kcQRp/SErSBkUXAI0skpKmhP0BrQNlb9IA==}
 
-  '@preline/tabs@5.0.0':
-    resolution: {integrity: sha512-1GX6+E+2e/50NwHnqI/Qucg02nFvoEfLSkaaZFbC4fRsGHceOd70GiA2InMGcqTqm8WuU/uJBEITNs2o9tTF9A==}
+  '@preline/tabs@5.1.0':
+    resolution: {integrity: sha512-Pg5oR0KtY1gIX0I74IsJWr0rGLBWN8W/Z5/w4DwIDh4W0Q8blFLXdpNxErMfq/VbeyH1AAk0hnO3jeTJTS9u9A==}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
@@ -4065,7 +4065,7 @@ snapshots:
 
   '@preline/overlay@4.2.0': {}
 
-  '@preline/tabs@5.0.0': {}
+  '@preline/tabs@5.1.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
