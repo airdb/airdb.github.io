@@ -7,14 +7,14 @@ import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro
 import FeaturesNavs from "@components/sections/features/FeaturesNavs.astro";
 import PricingSection from "@components/sections/pricing/PricingSection.astro";
 import FAQ from "@components/sections/misc/FAQ.astro";
-import heroImage from "@images/social.png";
+import heroImage from "@images/home/hero-ai-cloud.png";
 import faqs from "@data/faqs.json";
 import features from "@data/features.json";
 import pricing from "@data/pricing.json";
-import featureImage from "@images/copilot-image-2.png";
-import construction from "@images/copilot-image-3.png";
-import tools from "@images/copilot-image-1.png";
-import dashboard from "@images/copilot-image-2.png";
+import featureImage from "@images/home/banner-modular-foundation.png";
+import pillarTechArch from "@images/home/pillar-tech-architecture.png";
+import pillarAgents from "@images/home/pillar-ai-agents.png";
+import pillarCloudOps from "@images/home/pillar-cloud-ops.png";
 ---
 
 <MainLayout
@@ -49,8 +49,8 @@ import dashboard from "@images/copilot-image-2.png";
         content:
           "Ship RAG knowledge AI agents, automated business workflows, global web portals, and connected API platforms. Built on modular architecture with clear USD milestone delivery, full custom code ownership, and optional 15%–18% annual maintenance (AMC).",
         svg: "tools",
-        src: tools,
-        alt: "Conceptual illustration of AI workflow agents and business software platforms",
+        src: pillarAgents,
+        alt: "Isometric 3D architectural diagram of AI Agent workflow orchestration",
         first: true,
       },
       {
@@ -58,8 +58,8 @@ import dashboard from "@images/copilot-image-2.png";
         content:
           "Keep multi-region production workloads resilient with predictable monthly USD plans covering AWS/GCP/Azure/AliCloud environments, Linux hosts, API gateways & WAF protection, Microsoft 365 / Workspace management, monitoring, and cross-timezone support.",
         svg: "dashboard",
-        src: dashboard,
-        alt: "Conceptual illustration of cloud infrastructure monitoring and operations",
+        src: pillarCloudOps,
+        alt: "Isometric 3D architectural diagram of multi-cloud operations and security gateway shield",
         second: true,
       },
       {
@@ -67,8 +67,8 @@ import dashboard from "@images/copilot-image-2.png";
         content:
           "Access ongoing CTO-level system design, AI stack governance, engineering & security reviews, and international data privacy alignment (GDPR, PDPA & audit readiness)—without full-time executive hiring overhead.",
         svg: "house",
-        src: construction,
-        alt: "Conceptual illustration of technical architecture and global security governance",
+        src: pillarTechArch,
+        alt: "Isometric 3D architectural diagram of layered enterprise system governance",
       },
     ]}
   />

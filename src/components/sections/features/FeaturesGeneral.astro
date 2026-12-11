@@ -25,13 +25,15 @@ const { title, subTitle, src, alt, features } = Astro.props;
   class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
 >
   <!-- Block to display the feature image -->
-  <div class="relative mb-6 overflow-hidden md:mb-8">
+  <div
+    class="relative mb-6 overflow-hidden rounded-2xl border border-neutral-300/70 shadow-xl md:mb-8 dark:border-neutral-700/80"
+  >
     {
       src && alt && (
         <Image
           src={src}
           alt={alt}
-          class="h-full w-full max-h-[50vh] object-cover object-center"
+          class="h-full max-h-[46vh] w-full object-cover object-center"
           draggable={"false"}
           format={"avif"}
           loading={"eager"}
@@ -64,12 +66,13 @@ const { title, subTitle, src, alt, features } = Astro.props;
     <div class="lg:col-span-2">
       <div class="grid gap-8 sm:grid-cols-2 md:gap-12">
         <!-- Injecting IconBlock components with different properties -->
-        { features &&
-          features.map((feature) => (
-            <IconBlock heading={feature.heading} content={feature.content}>
-              <Icon name={feature.svg} />
-            </IconBlock>
-          ))
+        {
+          features &&
+            features.map((feature) => (
+              <IconBlock heading={feature.heading} content={feature.content}>
+                <Icon name={feature.svg} />
+              </IconBlock>
+            ))
         }
       </div>
     </div>

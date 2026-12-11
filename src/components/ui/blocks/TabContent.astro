@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 
 // Destructure the component properties from Astro.props
-const { id, aria, src, alt, first, second } = Astro.props;
+const { id, aria, src, alt, first } = Astro.props;
 
 // Define TypeScript interface for the properties
 interface Props {
@@ -17,11 +17,9 @@ interface Props {
 // Set class based on 'first' property
 // If 'first' is present, show the tab content immediately
 const firstClass = first ? "" : "hidden";
-// Set class based on 'second' property
-// If 'second' is present, use an alternate style for the image
-const secondClass = second
-  ? "shadow-xl aspect-[5/4] bg-neutral-300 dark:bg-neutral-600 object-cover p-3 lg:aspect-auto shadow-neutral-200 rounded-xl dark:shadow-neutral-900/[.2]"
-  : "shadow-xl aspect-[3/2] object-cover lg:aspect-auto shadow-neutral-200 rounded-xl dark:shadow-neutral-900/[.2]";
+// Unified precision architectural container across all tabs (no mismatched grey padding frames)
+const imageClass =
+  "aspect-[4/3] w-full rounded-2xl border border-neutral-300/70 object-cover object-center shadow-xl dark:border-neutral-700/80";
 
 /*
 first: This property should be set to true for the initial TabContent component
@@ -46,7 +44,7 @@ This is the full example:
   <Image
     src={src}
     alt={alt}
-    class={secondClass}
+    class={imageClass}
     draggable={"false"}
     format={"avif"}
     loading={"eager"}

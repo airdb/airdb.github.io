@@ -7,14 +7,14 @@ import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro
 import FeaturesNavs from "@components/sections/features/FeaturesNavs.astro";
 import PricingSection from "@components/sections/pricing/PricingSection.astro";
 import FAQ from "@components/sections/misc/FAQ.astro";
-import heroImage from "@images/social.png";
+import heroImage from "@images/home/hero-ai-cloud.png";
 import faqs from "@data/zh-cn/faqs.json";
 import features from "@data/zh-cn/features.json";
 import pricing from "@data/zh-cn/pricing.json";
-import featureImage from "@images/copilot-image-2.png";
-import construction from "@images/copilot-image-3.png";
-import tools from "@images/copilot-image-1.png";
-import dashboard from "@images/copilot-image-2.png";
+import featureImage from "@images/home/banner-modular-foundation.png";
+import pillarTechArch from "@images/home/pillar-tech-architecture.png";
+import pillarAgents from "@images/home/pillar-ai-agents.png";
+import pillarCloudOps from "@images/home/pillar-cloud-ops.png";
 ---
 
 <MainLayout
@@ -49,8 +49,8 @@ import dashboard from "@images/copilot-image-2.png";
         content:
           "打造企业知识库 AI 助手、自动化业务工作流、国际化企业门户及跨系统数据集成平台。依托模块化架构实现统一的 USD 里程碑交付，支持完整定制源码归属及可选的 15%–18%/年 年度系统维护（AMC）。",
         svg: "tools",
-        src: tools,
-        alt: "AI 工作流助手与企业软件平台概念示意图",
+        src: pillarAgents,
+        alt: "AI Agent 工作流编排与模块化软件平台三维几何架构图",
         first: true,
       },
       {
@@ -58,8 +58,8 @@ import dashboard from "@images/copilot-image-2.png";
         content:
           "以可预测的 USD 月度方案保障 AWS/GCP/Azure/阿里云多区域环境、Linux 主机、API 网关与 WAF 安全防护、M365 / Google Workspace 体系的高可用运行，提供主动巡检监控与跨时区远程响应。",
         svg: "dashboard",
-        src: dashboard,
-        alt: "全球云基础设施监控与持续运行保障概念示意图",
+        src: pillarCloudOps,
+        alt: "全球多云基础设施与网关安全护盾三维几何架构图",
         second: true,
       },
       {
@@ -67,8 +67,8 @@ import dashboard from "@images/copilot-image-2.png";
         content:
           "无需承担全职技术高管漫长的招聘周期与高昂固定成本，即可按月引入资深架构师与 Fractional CTO 参与产品技术路线规划、AI 选型设计、核心代码评审及跨区域数据隐私安全治理（GDPR / PDPA）。",
         svg: "house",
-        src: construction,
-        alt: "技术架构演进与全球数据安全治理概念示意图",
+        src: pillarTechArch,
+        alt: "分层企业技术架构演进与安全治理三维几何架构图",
       },
     ]}
   />
