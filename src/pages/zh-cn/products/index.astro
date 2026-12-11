@@ -20,14 +20,11 @@ const product: CollectionEntry<"products">[] = (
 );
 
 // Define variables for page content
-const title: string = "自研产品";
-const subTitle: string = "基于自生的研发水平，提供专业的软件服务";
+const title: string = "产品与核心能力";
+const subTitle: string =
+  "基于模块化 AI 原生工程与云安全技术积累，为全球企业提供工作流 AI Agent、安全网关、对话助手与国际化 Web 平台。";
 
-const agentTitle: string = "代理产品";
-const agentSubTitle: string =
-  "甄选的代理产品，高性价比 + 优质的代理服务， 为您提供更多选择。";
-
-const pageTitle: string = `Products | ${SITE.title}`;
+const pageTitle: string = `产品与服务 | ${SITE.title}`;
 ---
 
 <MainLayout
@@ -39,7 +36,7 @@ const pageTitle: string = `Products | ${SITE.title}`;
     url: "https://airdb.com/zh-cn/products",
     name: pageTitle,
     description:
-      "Explore the range of Airdb products, built for both professionals and enthusiasts.",
+      "探索 Airdb 的模块化 AI 原生产品，涵盖企业 AI Agent、安全网关、智能对话助手与云端 Web 平台。",
     isPartOf: {
       "@type": "WebSite",
       url: "https://airdb.com",
@@ -50,64 +47,28 @@ const pageTitle: string = `Products | ${SITE.title}`;
   }}
 >
   <div
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
   >
-    <div class="mb-4 flex items-center justify-between gap-8 sm:mb-8 md:mb-12">
-      <div class="flex items-center gap-12">
+    <div class="mb-6 flex flex-col justify-between gap-6 sm:mb-10 md:flex-row md:items-center">
+      <div class="max-w-2xl">
         <h1
-          class="text-balance text-2xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200 md:text-4xl md:leading-tight"
+          class="text-balance text-3xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 md:text-4xl md:leading-tight"
         >
           {title}
         </h1>
         {
           subTitle && (
-            <p class="hidden max-w-screen-sm text-pretty text-neutral-600 dark:text-neutral-400 md:block">
+            <p class="mt-3 text-pretty text-neutral-600 dark:text-neutral-400">
               {subTitle}
             </p>
           )
         }
       </div>
-      <PrimaryCTA title="联系我们" url="/zh-cn/contact" noArrow={true} />
-    </div>
-    <!--Displaying products in alternating styles. Alternative product gets different card styling.-->
-    <!--Maps through all product entries and displays them with either CardSmall or CardWide based on their position.-->
-    <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
-      {
-        product.map((product, index) => {
-          const position = index % 4;
-          if (position === 0 || position === 3) {
-            return <CardSmall product={product} />;
-          } else {
-            return <CardWide product={product} />;
-          }
-        })
-      }
-    </section>
-  </div>
-
-  <div
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
-  >
-    <div class="mb-4 flex items-center justify-between gap-8 sm:mb-8 md:mb-12">
-      <div class="flex items-center gap-12">
-        <h1
-          class="text-balance text-2xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200 md:text-4xl md:leading-tight"
-        >
-          {agentTitle}
-        </h1>
-        {
-          subTitle && (
-            <p class="hidden max-w-screen-sm text-pretty text-neutral-600 dark:text-neutral-400 md:block">
-              {agentSubTitle}
-            </p>
-          )
-        }
+      <div class="shrink-0">
+        <PrimaryCTA title="联系我们" url="/zh-cn/contact" noArrow={true} />
       </div>
-      <PrimaryCTA title="联系我们" url="/zh-cn/contact" noArrow={true} />
     </div>
-
     <!--Displaying products in alternating styles. Alternative product gets different card styling.-->
-    <!--Maps through all product entries and displays them with either CardSmall or CardWide based on their position.-->
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
       {
         product.map((product, index) => {
@@ -124,12 +85,12 @@ const pageTitle: string = `Products | ${SITE.title}`;
 
   <!--Features statistics section-->
   <FeaturesStatsAlt
-    title="Why Choose AIRDB?"
-    subTitle="Transform your ideas into tangible results with Airdb's AI-native tools. Whether you're starting with a rough sketch or diving into a comprehensive enterprise project, our tools are engineered to help you build with confidence."
+    title="为什么选择 Airdb？"
+    subTitle="将可复用的 AI 原生工程模块与严谨的云安全治理结合，帮助团队更快上线可靠、可扩展的业务系统。"
     benefits={[
-      "Robust and reliable tools for long-lasting performance.",
-      "Innovative solutions tailored to modern business needs.",
-      "Customer support dedicated to your project's success.",
+      "模块化 AI 底座：围绕企业真实流程定制 AI Agent、RAG 知识检索与安全网关能力。",
+      "源码归属与透明计价：统一的美元（USD）里程碑交付，交付后拥有完整定制源码。",
+      "端到端运维保障：覆盖架构设计、多区域云部署、主动巡检监控与持续技术支持。",
     ]}
   />
 </MainLayout>

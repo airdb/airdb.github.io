@@ -20,6 +20,8 @@ const footerLinks = [
   {
     section: "Company",
     links: [
+      { name: "About", url: "/about" },
+      { name: "How We Work", url: "/how-we-work" },
       { name: "Terms of Service", url: "/about/terms-of-service" },
       { name: "Privacy Policy", url: "/about/privacy-policy" },
       { name: "Blog", url: "/blog" },

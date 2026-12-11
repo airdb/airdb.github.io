@@ -1,9 +1,9 @@
 .company {
-  --cs-ink: #202020;
-  --cs-muted: #5c5c5c;
-  --cs-line: #d7d7d2;
-  --cs-paper: #fff;
-  --cs-accent: #b84316;
+  --cs-ink: #18181b;
+  --cs-muted: #52525b;
+  --cs-line: #e4e4e7;
+  --cs-paper: #ffffff;
+  --cs-accent: #c97a16;
   color: var(--cs-ink);
   font-family:
     ui-sans-serif,
@@ -14,11 +14,11 @@
     sans-serif;
 }
 .dark .company {
-  --cs-ink: #f1f1ed;
-  --cs-muted: #b5b5ae;
-  --cs-line: #454540;
-  --cs-paper: #262626;
-  --cs-accent: #ffad7c;
+  --cs-ink: #f4f4f5;
+  --cs-muted: #a1a1aa;
+  --cs-line: #3f3f46;
+  --cs-paper: #18181b;
+  --cs-accent: #e9a53a;
 }
 .cs-section {
   padding: 5.5rem 1rem;

@@ -10,16 +10,17 @@ const { product } = Astro.props;
 interface Props {
   product: CollectionEntry<"products">;
 }
-// Define classes to be used with the Image component
+
+const localePrefix = Astro.currentLocale === "zh-CN" ? "/zh-cn" : "";
 const imageClass =
-  "absolute inset-0 h-full w-full object-cover object-center transition duration-[600ms] ease-[cubic-bezier(0.45,0,0.55,1)] group-hover:scale-110";
+  "absolute inset-0 h-full w-full object-cover object-center transition duration-500 ease-out group-hover:scale-105";
 ---
 
 <!-- The anchor tag is the main container for the product card. When clicked, this leads to the details of the product. -->
 <a
-  href={`/products/${getEntrySlug(product)}`}
+  href={`${localePrefix}/products/${getEntrySlug(product)}`}
   data-astro-prefetch
-  class="group relative flex h-48 items-end overflow-hidden rounded-lg shadow-xl ring-zinc-500 outline-none focus-visible:ring md:col-span-2 md:h-80 dark:ring-zinc-200 dark:focus:outline-none"
+  class="group relative flex h-56 items-end overflow-hidden rounded-2xl border border-neutral-300/70 bg-neutral-950 shadow-xl transition duration-300 outline-none hover:border-[#E9A53A]/60 focus-visible:ring-2 focus-visible:ring-[#E9A53A] md:col-span-2 md:h-80 dark:border-neutral-700/80 dark:hover:border-[#E9A53A]/60"
 >
   <!-- The product's main image -->
   <Image
@@ -31,12 +32,23 @@ const imageClass =
   />
   <!-- This container includes a gradient overlay over the product's image -->
   <div
-    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-800 via-transparent to-transparent opacity-50"
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/40 to-transparent"
   >
   </div>
-  <!-- This container includes product's subtitle and an SVG icon-->
-  <span
-    class="relative mb-3 ml-4 inline-block text-sm font-bold text-neutral-50 transition duration-[600ms] ease-[cubic-bezier(0.45,0,0.55,1)] group-hover:scale-110 md:ml-5 md:text-lg"
-    >{product.data.description} <Icon name="openInNew" /></span
-  >
+  <!-- This container includes product's title, subtitle and an SVG icon-->
+  <div class="relative z-10 w-full p-5 md:p-6">
+    <div class="flex items-center justify-between gap-2">
+      <h2
+        class="text-base font-bold text-white transition-colors duration-200 group-hover:text-yellow-300 md:text-xl"
+      >
+        {product.data.title}
+      </h2>
+      <span class="shrink-0 text-neutral-300 transition-colors group-hover:text-[#E9A53A]">
+        <Icon name="openInNew" />
+      </span>
+    </div>
+    <p class="mt-1 line-clamp-2 text-xs text-neutral-300 md:text-sm">
+      {product.data.description}
+    </p>
+  </div>
 </a>

@@ -1,30 +1,22 @@
 ---
-title: "Precision in Action: The Industrial AI Revolution"
-description: "A high-tech industrial robot performing precision welding in a cutting-edge factory environment. Sparks fly as the robot showcases unparalleled efficiency and accuracy, symbolizing the transformative power of AI-driven automation in modern manufacturing."
-cardImage: "@/images/insights/insight-1.avif"
-cardImageAlt: "Top view mechanical tools arrangement"
+title: "从聊天机器人走向生产级 AI Agent"
+description: "为什么企业级 AI 项目需要围绕真实业务流程、工具权限边界与人工审核机制来设计。"
+cardImage: "@/images/home/pillar-ai-agents.png"
+cardImageAlt: "Airdb AI Agent 工作流插画"
 ---
 
-## The Rise of AI in Manufacturing
+## 超越简单的提示词封装
 
-In the rapidly evolving landscape of industrial manufacturing, artificial intelligence (AI) has become the driving force behind unprecedented levels of efficiency and precision. Industrial robots, like the one depicted in this scene, are at the forefront of this transformation, performing intricate tasks such as welding with unmatched accuracy and consistency. The sparks flying from the robot’s work symbolize more than just a physical process—they represent the ignition of a new era in manufacturing.
+许多早期 AI 项目停留在演示阶段，往往是因为把大模型当成孤立的聊天窗口，而不是可落地的业务系统。在生产环境中，团队需要的是能够读取结构化上下文、安全调用内部 API，并在异常场景下保留清晰审计记录的 AI Agent。
 
-## Intelligent Automation for Enhanced Productivity
+## 围绕流程与安全护栏做设计
 
-AI-powered industrial robots are redefining production lines, turning them into intelligent ecosystems capable of adapting to dynamic workflows. Unlike traditional automation, which relies on pre-programmed instructions, these robots leverage real-time data and advanced algorithms to optimize their performance. They can identify inefficiencies, adjust to variations in materials, and even predict maintenance needs, minimizing downtime and enhancing productivity.
+可靠的 Agent 架构应当从业务流程出发，而不是单纯追求模型参数：
 
-## Democratizing Access to Advanced Manufacturing
+- **最小化工具权限**：为每个 Agent 严格限定完成任务所需的读写接口范围。
+- **关键节点人工确认**：在发送外部消息、修改核心数据或触发敏感操作前保留确认机制。
+- **全链路可观测性**：记录提示词、工具调用与执行结果，便于持续排查问题并评估效果。
 
-This level of intelligence and precision is not only revolutionizing industries like automotive and aerospace but also opening doors for smaller businesses to adopt scalable and affordable automation. By democratizing access to advanced manufacturing technology, AI is leveling the playing field and fostering innovation across sectors.
+## 面向长期演进的模块化架构
 
-## Driving Sustainability in Production
-
-Moreover, these intelligent systems are paving the way for more sustainable practices. By reducing waste, optimizing energy usage, and ensuring consistent quality, AI-driven automation supports environmentally conscious production processes—a critical factor in today’s climate-conscious world.
-
-## The Future of Human and AI Collaboration
-
-The industrial AI revolution is about more than just machines; it’s about creating a future where technology and human ingenuity work in harmony. As these robots take on repetitive and high-risk tasks, they free up human workers to focus on creativity, problem-solving, and innovation. The result is a more efficient, safe, and forward-thinking industrial landscape.
-
-## Conclusion
-
-The sparks flying from this robotic welder remind us that the future of manufacturing is both bright and dynamic, powered by the unparalleled intelligence of AI. Industries that embrace this transformation will not only stay competitive but will also lead the way in innovation and sustainability. The industrial AI revolution is not just reshaping factories—it is reshaping the very foundation of how we create, build, and innovate.
+当 Agent 能力与单一模型供应商解耦后，企业可以在不重写核心业务逻辑的前提下，平滑升级底层模型、优化知识检索链路，并将自动化能力逐步扩展到客服、运营和内部协作场景。

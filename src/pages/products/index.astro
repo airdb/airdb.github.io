@@ -22,7 +22,7 @@ const product: CollectionEntry<"products">[] = (
 // Define variables for page content
 const title: string = "Products";
 const subTitle: string =
-  "Explore the innovation and reliability of AIRDB solutions, crafted to empower businesses in a digital-first world. From AI-driven automation to secure web services, each of our offerings is meticulously designed to enhance efficiency and deliver impactful results. Trust AIRDB to provide the technology and expertise you need to succeed in today’s competitive landscape.";
+  "Explore Airdb's modular AI-native products—from workflow AI agents and conversational assistants to secure API gateways and global web platforms.";
 
 const pageTitle: string = `Products | ${SITE.title}`;
 ---
@@ -36,7 +36,7 @@ const pageTitle: string = `Products | ${SITE.title}`;
     url: "https://airdb.com/products",
     name: pageTitle,
     description:
-      "Explore the range of Airdb products, built for both professionals and enthusiasts.",
+      "Explore the range of Airdb AI-native products, gateways, and cloud platforms.",
     isPartOf: {
       "@type": "WebSite",
       url: "https://airdb.com",
@@ -47,27 +47,28 @@ const pageTitle: string = `Products | ${SITE.title}`;
   }}
 >
   <div
-    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+    class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
   >
-    <div class="mb-4 flex items-center justify-between gap-8 sm:mb-8 md:mb-12">
-      <div class="flex items-center gap-12">
+    <div class="mb-6 flex flex-col justify-between gap-6 sm:mb-10 md:flex-row md:items-center">
+      <div class="max-w-2xl">
         <h1
-          class="text-balance text-2xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200 md:text-4xl md:leading-tight"
+          class="text-balance text-3xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 md:text-4xl md:leading-tight"
         >
           {title}
         </h1>
         {
           subTitle && (
-            <p class="hidden max-w-screen-sm text-pretty text-neutral-600 dark:text-neutral-400 md:block">
+            <p class="mt-3 text-pretty text-neutral-600 dark:text-neutral-400">
               {subTitle}
             </p>
           )
         }
       </div>
-      <PrimaryCTA title="Contact us" url="/contact" noArrow={true} />
+      <div class="shrink-0">
+        <PrimaryCTA title="Contact us" url="/contact" noArrow={true} />
+      </div>
     </div>
     <!--Displaying products in alternating styles. Alternative product gets different card styling.-->
-    <!--Maps through all product entries and displays them with either CardSmall or CardWide based on their position.-->
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
       {
         product.map((product, index) => {
@@ -83,13 +84,12 @@ const pageTitle: string = `Products | ${SITE.title}`;
   </div>
   <!--Features statistics section-->
   <FeaturesStatsAlt
-    title="Why Choose AIRDB?"
-    subTitle="AIRDB combines industry-leading technology with personalized solutions to drive measurable success for your business."
-    ,
+    title="Why Build With Airdb?"
+    subTitle="Airdb combines reusable AI-native engineering modules with disciplined cloud and security governance to ship reliable systems faster."
     benefits={[
-      "Innovative Solutions: Cutting-edge AI, secure gateways, and automation tools tailored to meet modern business demands.",
-      "Proven Expertise: A dedicated team with deep industry knowledge, focused on delivering superior results.",
-      "Comprehensive Support: End-to-end services, from design and development to hosting and security, ensuring seamless operations.",
+      "Modular AI Foundations: Production-ready AI agents, RAG pipelines, and secure gateways tailored to your workflows.",
+      "Full Ownership & Transparency: Clear USD milestone delivery with full custom source code ownership.",
+      "End-to-End Operations: From architecture design and deployment to multi-region cloud monitoring and support.",
     ]}
   />
 </MainLayout>

@@ -22,18 +22,18 @@ const { title, subTitle, src, alt, features } = Astro.props;
 ---
 
 <section
-  class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
+  class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
 >
   <!-- Block to display the feature image -->
   <div
-    class="relative mb-6 overflow-hidden rounded-2xl border border-neutral-300/70 shadow-xl md:mb-8 dark:border-neutral-700/80"
+    class="relative mb-6 overflow-hidden rounded-2xl border border-neutral-300/70 bg-neutral-950 shadow-xl md:mb-8 dark:border-neutral-700/80"
   >
     {
       src && alt && (
         <Image
           src={src}
           alt={alt}
-          class="h-full max-h-[46vh] w-full object-cover object-center"
+          class="aspect-[16/9] max-h-[30rem] w-full object-cover object-center"
           draggable={"false"}
           format={"avif"}
           loading={"eager"}

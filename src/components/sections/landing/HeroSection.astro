@@ -7,6 +7,7 @@ import ReviewComponent from "@components/ui/blocks/ReviewComponent.astro";
 
 // Define props from Astro
 const {
+  eyebrow,
   title,
   subTitle,
   primaryBtn,
@@ -24,6 +25,7 @@ const {
 
 // Define TypeScript interface for props
 interface Props {
+  eyebrow?: string;
   title: string;
   subTitle?: string;
   primaryBtn?: string;
@@ -42,20 +44,34 @@ interface Props {
 
 <!-- Defining a grid container that holds all the content -->
 <section
-  class="mx-auto grid max-w-[85rem] gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full"
+  class="relative mx-auto grid max-w-[85rem] gap-6 overflow-hidden px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center md:gap-10 lg:px-8 lg:py-16"
 >
+  <!-- Subtle ambient glow aligned with Airdb amber-gold visual system -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-yellow-400/10 blur-3xl dark:bg-yellow-500/10"
+  ></div>
+
   <!-- Title and description -->
   <div>
+    {
+      eyebrow && (
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-300/80 bg-neutral-100/90 px-3.5 py-1 text-xs font-semibold tracking-wide text-neutral-700 dark:border-neutral-700/80 dark:bg-neutral-900/80 dark:text-neutral-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#E9A53A]"></span>
+          <span>{eyebrow}</span>
+        </div>
+      )
+    }
     <!-- Each h1 and p tag renders a portion of the title and subTitle defined above -->
     <h1
-      class="block text-balance text-3xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200 sm:text-4xl lg:text-6xl lg:leading-tight"
+      class="block text-balance text-3xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-[1.12]"
     >
       <!-- About Fragment: https://docs.astro.build/en/basics/astro-syntax/#fragments -->
       <Fragment set:html={title} />
     </h1>
     {
       subTitle && (
-        <p class="mt-3 text-pretty text-lg leading-relaxed text-neutral-700 dark:text-neutral-400 lg:w-4/5">
+        <p class="mt-4 text-pretty text-base leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-lg lg:w-11/12">
           {subTitle}
         </p>
       )
@@ -87,7 +103,7 @@ interface Props {
   <!-- Hero Image Section -->
   <div class="flex w-full">
     <div
-      class="w-full overflow-hidden rounded-2xl border border-neutral-300/70 shadow-xl dark:border-neutral-700/80"
+      class="w-full overflow-hidden rounded-2xl border border-neutral-300/70 bg-neutral-950 shadow-2xl dark:border-neutral-700/80"
     >
       {
         src && alt && (

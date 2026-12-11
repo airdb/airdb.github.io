@@ -19,6 +19,8 @@ const footerLinks = [
   {
     section: "公司",
     links: [
+      { name: "关于我们", url: "/zh-cn/about" },
+      { name: "合作方式", url: "/zh-cn/how-we-work" },
       { name: "服务条款", url: "/zh-cn/about/terms-of-service" },
       { name: "隐私政策", url: "/zh-cn/about/privacy-policy" },
       { name: "博客", url: "/zh-cn/blog" },
