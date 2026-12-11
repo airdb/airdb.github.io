@@ -7,8 +7,6 @@ import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro
 import FeaturesNavs from "@components/sections/features/FeaturesNavs.astro";
 import PricingSection from "@components/sections/pricing/PricingSection.astro";
 import FAQ from "@components/sections/misc/FAQ.astro";
-// import AnnouncementBanner from "@components/ui/banners/AnnouncementBanner.astro";
-//import heroImage from "@images/hero-image.avif";
 import heroImage from "@images/social.png";
 import faqs from "@data/zh-cn/faqs.json";
 import features from "@data/zh-cn/features.json";
@@ -19,66 +17,72 @@ import tools from "@images/copilot-image-1.png";
 import dashboard from "@images/copilot-image-2.png";
 ---
 
-<MainLayout>
+<MainLayout
+  title="Airdb | 面向全球的 AI 原生应用、企业软件平台与云基础设施"
+  meta="Airdb 面向全球企业打造 AI 原生工作流应用、核心软件平台及高可靠云与安全基础设施，提供统一、清晰透明的 USD 方案定价。"
+>
   <HeroSection
-    title=`我们是谁 - <span
+    title=`AI 原生应用与企业云系统 — <span
         class="text-yellow-500 dark:text-yellow-400">Airdb</span>`
-    subTitle="AIRDB 是一家前沿原生人工智能企业，秉持独特的 AI 优先理念，以 AI 内嵌模式革新产业。我们将人工智能置于核心，专注研发智能助手，并提供全方位创新服务。依托 ABCDS 技术合力 —— 人工智能、区块链、云计算、数据与安全，我们赋能客户简化工作与生活、提升运营效率、驱动可持续增长。"
-    primaryBtn="开始探索"
-    primaryBtnURL="/zh-cn/products"
-    secondaryBtn="联系销售"
+    subTitle="Airdb 面向全球企业与团队构建智能 AI Agent、核心业务软件平台以及高可靠云与安全基础设施。依托可复用的 AI 原生工程模块与全球化分布式研发体系，助力各地企业更快上线智能系统、跨区域稳定运行，并以统一的美元（USD）标准享受高性价比技术投入。"
+    primaryBtn="查看全球 USD 方案"
+    primaryBtnURL="#pricing"
+    secondaryBtn="联系我们"
     secondaryBtnURL="/zh-cn/contact"
     src={heroImage}
-    alt="Airdb 产品与服务概览"
+    alt="Airdb 面向全球的 AI 原生应用、企业软件平台与云系统概览"
   />
 
   <FeaturesGeneral
-    title="为什么选择我们"
-    subTitle="满足行业需求！在 Airdb，我们解决 AI 和基础软件中遇到的独特挑战。从尖端工具到专业服务，我们致力于帮助您克服障碍，实现业务目标。"
+    title="为什么全球企业选择与 Airdb 共建"
+    subTitle="我们将安全网关、主机管理、数据管道与 AI Agent 等产品级技术底座融入每一次架构设计与全球化系统部署，兼顾产品创新速度、跨区域运行可靠性与综合投入效率。"
     src={featureImage}
-    alt="Airdb 产品展示"
+    alt="Airdb AI 工作流与多区域云端架构概念示意图"
     features={features}
   />
 
   <FeaturesNavs
-    title=`定制 <span class="text-yellow-500 dark:text-yellow-400">AI Copilot</span> 系统，完美构建您的商业智能。`
+    title=`构建、连接并稳定运行您的 <span class="text-yellow-500 dark:text-yellow-400">AI 原生</span> 全球业务体系`
     tabs={[
       {
-        heading: "顶尖的工具",
+        heading: "AI Agent 与企业软件平台",
         content:
-          "借助 Airdb 尖端的 AI 工具赋能您的项目，体验业务管理中效率的显著提升，以及我们精心打造的自动化解决方案。",
+          "打造企业知识库 AI 助手、自动化业务工作流、国际化企业门户及跨系统数据集成平台。依托模块化架构实现统一的 USD 里程碑交付，支持完整定制源码归属及可选的 15%–18%/年 年度系统维护（AMC）。",
         svg: "tools",
         src: tools,
-        alt: "Airdb AI 工具界面截图",
+        alt: "AI 工作流助手与企业软件平台概念示意图",
         first: true,
       },
       {
-        heading: "直观的仪表盘",
+        heading: "全球云基础设施与系统托管",
         content:
-          "使用 Airdb 直观的仪表盘轻松导航。通过为快速高效的工作流程设计的用户友好界面，无缝搭建和管理您的项目。",
+          "以可预测的 USD 月度方案保障 AWS/GCP/Azure/阿里云多区域环境、Linux 主机、API 网关与 WAF 安全防护、M365 / Google Workspace 体系的高可用运行，提供主动巡检监控与跨时区远程响应。",
         svg: "dashboard",
         src: dashboard,
-        alt: "Airdb 仪表盘界面截图",
+        alt: "全球云基础设施监控与持续运行保障概念示意图",
         second: true,
       },
       {
-        heading: "强大的项目管理",
+        heading: "技术架构引领与 Fractional CTO",
         content:
-          "化繁为简，提升生产力。Airdb 的强大功能专为简化您的业务流程而设计，交付出色的结果。",
+          "无需承担全职技术高管漫长的招聘周期与高昂固定成本，即可按月引入资深架构师与 Fractional CTO 参与产品技术路线规划、AI 选型设计、核心代码评审及跨区域数据隐私安全治理（GDPR / PDPA）。",
         svg: "house",
         src: construction,
-        alt: "Airdb 项目管理界面截图",
+        alt: "技术架构演进与全球数据安全治理概念示意图",
       },
     ]}
   />
 
   <PricingSection pricing={pricing} />
 
-  <FAQ title="常见问题" faqs={faqs} />
+  <FAQ title="全球方案与交付<br />常见问题" faqs={faqs} />
 
   <HeroSectionAlt
-    title="生在中国，走向世界。携手共建，全球增长。"
-    subTitle="借助 airdb 的高级技术，您可以在智能和稳定的安全网络中更快地发展。"
+    title="与 Airdb 一起构建面向全球的 AI 与云端能力"
+    subTitle="欢迎告知您的产品或业务目标、现有技术栈与期望排期。我们的全球工程团队将为您提供清晰的架构方案与统一的 USD 报价。"
+    primaryBtn="开始沟通"
+    primaryBtnURL="/zh-cn/contact"
     url="https://github.com/airdb"
+    githubBtnTitle="查看 GitHub 开源工程"
   />
 </MainLayout>

@@ -3,127 +3,304 @@
 import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
 import Icon from "@components/ui/icons/Icon.astro";
 
-// Define props from Astro
-const { pricing } = Astro.props;
-
-// Define TypeScript type for a pricing plan.
-/*
-type Plan = {
+interface Plan {
   name: string;
+  engagementType?: string;
   description: string;
+  pricePrefix?: string;
   price: string;
-  cents: string;
+  cents?: string;
   billingFrequency: string;
+  tierSummary?: string;
   features: Array<string>;
+  idealFor?: string;
   purchaseBtnTitle: string;
   purchaseLink: string;
   highlight?: boolean;
   badge?: string;
-};
-*/
+}
+
+interface FlexibleMode {
+  name: string;
+  rate: string;
+  description: string;
+}
+
+interface BoundaryItem {
+  heading: string;
+  detail: string;
+}
+
+interface PricingData {
+  badge?: string;
+  title: string;
+  subTitle: string;
+  currencyNotice?: string;
+  thirdOption: string;
+  btnText: string;
+  plans: Plan[];
+  flexibleModesTitle?: string;
+  flexibleModes?: FlexibleMode[];
+  boundaries?: {
+    title: string;
+    subTitle: string;
+    items: BoundaryItem[];
+  };
+}
+
+interface Props {
+  pricing: PricingData;
+}
+
+const { pricing } = Astro.props;
 ---
 
 <section
+  id="pricing"
   class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 2xl:max-w-full"
 >
   <!-- Section heading and sub-heading -->
-  <div class="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
+  <div class="mx-auto mb-10 max-w-3xl text-center lg:mb-14">
+    {
+      pricing.badge && (
+        <span class="mb-3 inline-block rounded-full border border-orange-400/40 bg-orange-100 px-4 py-1.5 text-xs font-semibold tracking-wide text-orange-800 dark:border-orange-400/30 dark:bg-orange-950/60 dark:text-orange-200">
+          {pricing.badge}
+        </span>
+      )
+    }
     <h2
       class="text-2xl font-bold tracking-tight text-balance text-neutral-800 md:text-4xl md:leading-tight dark:text-neutral-200"
     >
       {pricing.title}
     </h2>
-    <p class="mt-1 text-pretty text-neutral-600 dark:text-neutral-400">
+    <p class="mt-2 text-pretty text-neutral-600 dark:text-neutral-400">
       {pricing.subTitle}
     </p>
-  </div>
-  <!-- Pricing plan cards - automatically created by mapping over `plans` array -->
-  <div
-    class="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3"
-  >
     {
-      pricing.plans.map((plan: any) =>
+      pricing.currencyNotice && (
+        <p class="mt-4 inline-block rounded-lg border border-neutral-300 bg-neutral-100 px-4 py-1.5 text-xs font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">
+          {pricing.currencyNotice}
+        </p>
+      )
+    }
+  </div>
+
+  <!-- Primary 3 pricing plan cards -->
+  <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+    {
+      pricing.plans.map((plan) =>
         plan.highlight ? (
-          <div class="rounded-xl bg-gradient-to-tr from-[#FF512F] to-[#F09819] p-6 shadow-xl sm:p-8">
-            <div class="mb-4 flex flex-col items-start justify-between gap-4 lg:flex-row">
-              <div>
-                <h3 class="text-2xl font-bold text-neutral-100 sm:text-3xl">
-                  {plan.name}
-                </h3>
-                <p class="text-orange-200">{plan.description}</p>
+          <div class="flex flex-col justify-between rounded-2xl bg-gradient-to-tr from-[#FF512F] to-[#F09819] p-6 shadow-xl ring-2 ring-orange-400/50 sm:p-8">
+            <div>
+              <div class="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  {plan.engagementType && (
+                    <span class="block text-xs font-semibold tracking-wider text-orange-100 uppercase">
+                      {plan.engagementType}
+                    </span>
+                  )}
+                  <h3 class="mt-1 text-2xl font-bold text-white sm:text-3xl">
+                    {plan.name}
+                  </h3>
+                </div>
+                {plan.badge && (
+                  <span class="inline-block shrink-0 rounded-full bg-neutral-900/85 px-3 py-1 text-center text-xs font-bold tracking-wider text-yellow-300 uppercase">
+                    {plan.badge}
+                  </span>
+                )}
               </div>
-              {plan.badge && (
-                <span class="bg-opacity-50 order-first inline-block rounded-full bg-orange-200 px-3 py-1 text-center text-xs font-bold tracking-wider text-orange-600 uppercase lg:order-none">
-                  {plan.badge}
-                </span>
-              )}
+              <p class="mb-5 text-sm leading-relaxed text-orange-50">
+                {plan.description}
+              </p>
+
+              <div class="mb-5">
+                {plan.pricePrefix && (
+                  <span class="block text-xs font-semibold tracking-wider text-orange-100 uppercase">
+                    {plan.pricePrefix}
+                  </span>
+                )}
+                <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+                  <span class="text-4xl font-extrabold text-white sm:text-5xl">
+                    {plan.price}
+                  </span>
+                  {plan.cents && (
+                    <span class="text-lg font-bold text-orange-100">
+                      {plan.cents}
+                    </span>
+                  )}
+                  <span class="text-sm font-semibold text-orange-100">
+                    {plan.billingFrequency}
+                  </span>
+                </div>
+                {plan.tierSummary && (
+                  <p class="mt-3 rounded-lg bg-black/20 px-3 py-2 text-xs leading-relaxed text-orange-50">
+                    {plan.tierSummary}
+                  </p>
+                )}
+              </div>
+
+              <ul class="mb-6 space-y-2.5 text-sm text-white">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 shrink-0 text-yellow-200">
+                      <Icon name="checkCircle" />
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div class="mb-4">
-              <span class="text-4xl font-bold text-neutral-200 sm:text-5xl">
-                {plan.price}
-              </span>
-              <span class="text-lg font-bold text-orange-100">
-                {plan.cents}
-              </span>
-              <span class="ms-3 text-orange-200">{plan.billingFrequency}</span>
+            <div>
+              {plan.idealFor && (
+                <p class="mb-4 border-t border-white/25 pt-3 text-xs leading-relaxed text-orange-50">
+                  {plan.idealFor}
+                </p>
+              )}
+              <a
+                href={plan.purchaseLink}
+                class="block rounded-lg bg-neutral-900 px-6 py-3 text-center text-sm font-bold text-white shadow-md transition duration-150 outline-none hover:bg-neutral-800 focus-visible:ring focus-visible:ring-yellow-300 md:text-base"
+              >
+                {plan.purchaseBtnTitle}
+              </a>
             </div>
-            <ul class="mb-6 space-y-2 text-orange-100">
-              {plan.features.map((feature: string) => (
-                <li class="flex items-center gap-1.5">
-                  <Icon name="checkCircle" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={plan.purchaseLink}
-              class="bg-opacity-50 hover:bg-opacity-50 block rounded-lg bg-orange-200 px-8 py-3 text-center text-sm font-bold text-neutral-100 ring-orange-300 transition duration-100 outline-none hover:bg-orange-300 focus-visible:ring active:bg-orange-400 md:text-base"
-            >
-              {plan.purchaseBtnTitle}
-            </a>
           </div>
         ) : (
-          <div class="rounded-xl bg-gray-800 p-6 sm:p-8">
-            <div class="mb-4">
-              <h3 class="text-2xl font-bold text-neutral-100 sm:text-3xl">
-                {plan.name}
-              </h3>
-              <p class="text-indigo-300">{plan.description}</p>
+          <div class="flex flex-col justify-between rounded-2xl border border-gray-700 bg-gray-800 p-6 shadow-md sm:p-8 dark:border-neutral-700 dark:bg-neutral-900">
+            <div>
+              <div class="mb-4">
+                {plan.engagementType && (
+                  <span class="block text-xs font-semibold tracking-wider text-orange-400 uppercase dark:text-yellow-400">
+                    {plan.engagementType}
+                  </span>
+                )}
+                <h3 class="mt-1 text-2xl font-bold text-neutral-100 sm:text-3xl">
+                  {plan.name}
+                </h3>
+              </div>
+              <p class="mb-5 text-sm leading-relaxed text-gray-300 dark:text-neutral-300">
+                {plan.description}
+              </p>
+
+              <div class="mb-5">
+                {plan.pricePrefix && (
+                  <span class="block text-xs font-semibold tracking-wider text-gray-400 uppercase dark:text-neutral-400">
+                    {plan.pricePrefix}
+                  </span>
+                )}
+                <div class="mt-0.5 flex flex-wrap items-baseline gap-x-2">
+                  <span class="text-4xl font-extrabold text-white sm:text-5xl">
+                    {plan.price}
+                  </span>
+                  {plan.cents && (
+                    <span class="text-lg font-bold text-neutral-300">
+                      {plan.cents}
+                    </span>
+                  )}
+                  <span class="text-sm font-medium text-gray-300 dark:text-neutral-300">
+                    {plan.billingFrequency}
+                  </span>
+                </div>
+                {plan.tierSummary && (
+                  <p class="mt-3 rounded-lg bg-gray-900/70 px-3 py-2 text-xs leading-relaxed text-gray-300 dark:bg-neutral-800 dark:text-neutral-300">
+                    {plan.tierSummary}
+                  </p>
+                )}
+              </div>
+
+              <ul class="mb-6 space-y-2.5 text-sm text-gray-200 dark:text-neutral-200">
+                {plan.features.map((feature) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 shrink-0 text-orange-400">
+                      <Icon name="checkCircle" />
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div class="mb-4">
-              <span class="text-4xl font-bold text-neutral-200">
-                {plan.price}
-              </span>
-              <span class="text-lg font-bold text-neutral-300">
-                {plan.cents}
-              </span>
-              <span class="ms-3 text-sm text-indigo-200">
-                {plan.billingFrequency}
-              </span>
+            <div>
+              {plan.idealFor && (
+                <p class="mb-4 border-t border-gray-700 pt-3 text-xs leading-relaxed text-gray-300 dark:border-neutral-700 dark:text-neutral-400">
+                  {plan.idealFor}
+                </p>
+              )}
+              <a
+                href={plan.purchaseLink}
+                class="block rounded-lg bg-gray-700 px-6 py-3 text-center text-sm font-bold text-neutral-100 transition duration-150 outline-none hover:bg-orange-500 hover:text-white focus-visible:ring focus-visible:ring-orange-400 md:text-base dark:bg-neutral-800 dark:hover:bg-orange-500"
+              >
+                {plan.purchaseBtnTitle}
+              </a>
             </div>
-            <ul class="mb-6 space-y-2 text-neutral-300">
-              {plan.features.map((feature: string) => (
-                <li class="flex items-center gap-1.5">
-                  <Icon name="checkCircle" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={plan.purchaseLink}
-              class="block rounded-lg bg-gray-500 px-8 py-3 text-center text-sm font-bold text-gray-100 ring-indigo-300 transition duration-100 outline-none hover:bg-gray-600 focus-visible:ring active:text-gray-300 md:text-base"
-            >
-              {plan.purchaseBtnTitle}
-            </a>
           </div>
         ),
       )
     }
   </div>
-  <!-- Call to action for Enterprise Solutions -->
-  <div class="mt-8 flex items-center justify-center gap-x-3 md:mt-12">
+
+  <!-- Additional flexible engagement modes (T&M Day Rate + Hybrid Dedicated Team) -->
+  {
+    pricing.flexibleModes && pricing.flexibleModes.length > 0 && (
+      <div class="mt-10">
+        {pricing.flexibleModesTitle && (
+          <h3 class="mb-4 text-center text-lg font-bold text-neutral-800 dark:text-neutral-200">
+            {pricing.flexibleModesTitle}
+          </h3>
+        )}
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {pricing.flexibleModes.map((mode) => (
+            <div class="rounded-xl border border-neutral-300 bg-neutral-100 p-5 sm:p-6 dark:border-neutral-700 dark:bg-neutral-900/80">
+              <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <h4 class="text-base font-bold text-neutral-800 dark:text-neutral-100">
+                  {mode.name}
+                </h4>
+                <span class="inline-block rounded-md bg-orange-100 px-2.5 py-1 text-xs font-bold text-orange-800 dark:bg-orange-950/70 dark:text-yellow-300">
+                  {mode.rate}
+                </span>
+              </div>
+              <p class="mt-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+                {mode.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <!-- Pre-Contract Transparent Cost Boundaries Checklist -->
+  {
+    pricing.boundaries && (
+      <div class="mt-10 rounded-2xl border border-neutral-300 bg-neutral-100 p-6 sm:p-8 dark:border-neutral-700 dark:bg-neutral-900/70">
+        <div class="max-w-3xl">
+          <h3 class="text-lg font-bold text-neutral-800 sm:text-xl dark:text-neutral-100">
+            {pricing.boundaries.title}
+          </h3>
+          <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+            {pricing.boundaries.subTitle}
+          </p>
+        </div>
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {pricing.boundaries.items.map((item) => (
+            <div class="rounded-xl border border-neutral-200 bg-white/80 p-4 dark:border-neutral-800 dark:bg-neutral-800/80">
+              <h4 class="text-sm font-bold text-neutral-800 dark:text-neutral-100">
+                {item.heading}
+              </h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  <!-- Call to action for Custom Quotes -->
+  <div
+    class="mt-8 flex flex-col items-center justify-center gap-3 text-center sm:flex-row md:mt-12"
+  >
     <p class="text-sm text-neutral-600 dark:text-neutral-400">
       {pricing.thirdOption}
     </p>

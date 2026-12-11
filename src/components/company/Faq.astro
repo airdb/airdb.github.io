@@ -1,0 +1,22 @@
+---
+import { getCompanyCopy } from "@data/company";
+import type { Locale } from "@/lib/localization";
+interface Props {
+  locale: Locale;
+}
+const c = getCompanyCopy(Astro.props.locale);
+---
+
+<h2 class="cs-title">{c.faqTitle}</h2>
+<div class="cs-faq">
+  {
+    c.faqs.map((faq) => (
+      <details>
+        <>
+          <summary>{faq.question}</summary>
+          <p>{faq.answer}</p>
+        </>
+      </details>
+    ))
+  }
+</div>

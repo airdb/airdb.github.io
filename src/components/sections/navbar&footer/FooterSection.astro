@@ -45,16 +45,21 @@ const sectionBeian: string =
               {section.section}
             </h3>
             <ul class="mt-3 grid space-y-3">
-              {section.links.map((link) => (
-                <li>
-                  <a
-                    href={link.url}
-                    class="inline-flex gap-x-2 rounded-lg text-neutral-600 outline-none ring-zinc-500 transition duration-300 hover:text-neutral-500 focus-visible:ring dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-300 dark:focus:outline-none"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
+              {section.links.map((link) => {
+                const isExternal = /^https?:\/\//.test(link.url);
+                return (
+                  <li>
+                    <a
+                      href={link.url}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      class="inline-flex gap-x-2 rounded-lg text-neutral-600 outline-none ring-zinc-500 transition duration-300 hover:text-neutral-500 focus-visible:ring dark:text-neutral-400 dark:ring-zinc-200 dark:hover:text-neutral-300 dark:focus:outline-none"
+                    >
+                      {link.name}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))
@@ -68,7 +73,7 @@ const sectionBeian: string =
         <div>
           <a
             class="font-medium underline text-neutral-700 dark:text-neutral-300"
-            href="mailto:support@airdb.cn">support@airdb.cn</a
+            href="mailto:info@airdb.com">info@airdb.com</a
           >
           <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
             {sectionThreeContent}

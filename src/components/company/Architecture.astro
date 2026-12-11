@@ -1,0 +1,31 @@
+---
+import { getCompanyCopy } from "@data/company";
+import type { Locale } from "@/lib/localization";
+interface Props {
+  locale: Locale;
+}
+const c = getCompanyCopy(Astro.props.locale);
+---
+
+<figure class="cs-architecture">
+  <figcaption>{c.architectureCaption}</figcaption>
+  <ol class="cs-flow">
+    {
+      c.architecture.map((item, index) => (
+        <li>
+          <>
+            <span class="cs-flow-index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <>
+                <strong>{item.title}</strong>
+                <p>{item.text}</p>
+              </>
+            </div>
+          </>
+        </li>
+      ))
+    }
+  </ol>
+</figure>

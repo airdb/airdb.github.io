@@ -1,0 +1,24 @@
+---
+import { getCompanyCopy, companyPath } from "@data/company";
+import type { Locale } from "@/lib/localization";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = getCompanyCopy(locale);
+---
+
+<section class="cs-contact-band" aria-labelledby="project-enquiry-title">
+  <div>
+    <h2 class="cs-title" id="project-enquiry-title">{c.contactTitle}</h2><p
+      class="cs-lead"
+    >
+      {c.contactText}
+    </p>
+  </div>
+  <div class="cs-actions">
+    <a class="cs-button" href={companyPath("contact", locale)}
+      >{c.primary}<span aria-hidden="true">↗</span></a
+    >
+  </div>
+</section>

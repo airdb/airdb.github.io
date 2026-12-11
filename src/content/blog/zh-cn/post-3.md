@@ -23,6 +23,6 @@ contents:
     "Define the questions a chatbot should answer, the approved knowledge sources and the situations that should be escalated to a person. Evaluate answer quality using representative queries before making it available to users.",
     "Availability, supported channels, capacity and support arrangements need to be agreed for each deployment. A chatbot does not by itself provide a staffed support service.",
     "Discuss your project",
-    "Share your intended users, current systems and priorities with Airdb at support@airdb.cn. The project scope, delivery schedule, responsibilities and pricing should be confirmed before work begins.",
+    "Share your intended users, current systems and priorities with Airdb at info@airdb.com. The project scope, delivery schedule, responsibilities and pricing should be confirmed before work begins.",
   ]
 ---

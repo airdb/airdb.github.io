@@ -7,8 +7,6 @@ import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro
 import FeaturesNavs from "@components/sections/features/FeaturesNavs.astro";
 import PricingSection from "@components/sections/pricing/PricingSection.astro";
 import FAQ from "@components/sections/misc/FAQ.astro";
-// import AnnouncementBanner from "@components/ui/banners/AnnouncementBanner.astro";
-//import heroImage from "@images/hero-image.avif";
 import heroImage from "@images/social.png";
 import faqs from "@data/faqs.json";
 import features from "@data/features.json";
@@ -19,74 +17,72 @@ import tools from "@images/copilot-image-1.png";
 import dashboard from "@images/copilot-image-2.png";
 ---
 
-<MainLayout>
-  <!--
-  <AnnouncementBanner
-    btnId="dismiss-button"
-    btnTitle="Explore Airdb on GitHub"
-    url="https://github.com/airdb"
-  />
- -->
-
+<MainLayout
+  title="Airdb | AI-Native Applications, Enterprise Software and Cloud Systems"
+  meta="Airdb builds AI-native workflow applications, enterprise software platforms, and resilient cloud and security infrastructure for global teams with unified USD plans."
+>
   <HeroSection
-    title=`WHO WE ARE - <span
+    title=`AI-Native Applications & Cloud Systems — <span
         class="text-yellow-500 dark:text-yellow-400">Airdb</span>`
-    subTitle="AIRDB is a frontier AI‑native startup built on a unique AI‑first mindset. We revolutionize industries with an AI‑inside approach, placing artificial intelligence at the core of everything we do. We specialize in developing intelligent copilots and delivering a full spectrum of innovative services. By harnessing the transformative power of ABCDS technologies—AI, Blockchain, Cloud, Data, and Security—we empower clients to simplify life and work, boost operational efficiency, and drive sustainable growth."
-    primaryBtn="Start Exploring"
-    primaryBtnURL="/products"
-    secondaryBtn="Contact Sales Team"
+    subTitle="Airdb builds intelligent AI agents, enterprise software platforms, and resilient cloud & security infrastructure for organizations worldwide. Powered by reusable AI-first engineering modules and a globally distributed R&D architecture, we help teams ship faster, scale across regions, and operate with predictable USD economics."
+    primaryBtn="View Global USD Plans"
+    primaryBtnURL="#pricing"
+    secondaryBtn="Talk to Our Team"
     secondaryBtnURL="/contact"
     src={heroImage}
-    alt="Overview of Airdb's products and services"
+    alt="Overview of Airdb AI-native applications, software platforms, and global cloud systems"
   />
 
   <FeaturesGeneral
-    title="WHY CHOOSE US"
-    subTitle="Meeting Industry Demands! At Airdb, we tackle the unique challenges encountered in the AI and Infra Software. From cutting-edge tools to expert services, we're dedicated to helping you overcome obstacles and achieve your business goals.."
+    title="Why Global Teams Build With Airdb"
+    subTitle="We bring product-grade AI and infrastructure foundations—spanning security gateways, host management, data pipelines, and workflow AI agents—into every system we design, deploy, and operate worldwide."
     src={featureImage}
-    alt="Airdb product showcase"
+    alt="Conceptual illustration of Airdb AI workflow and cloud architecture"
     features={features}
   />
 
   <FeaturesNavs
-    title=`Customize <span class="text-yellow-500 dark:text-yellow-400">AI Copilot</span> system to perfectly build your business intelligence.`
+    title=`Build, Connect & Run Your <span class="text-yellow-500 dark:text-yellow-400">AI-Enabled</span> Business Stack`
     tabs={[
       {
-        heading: "Cutting-Edge Tools",
+        heading: "AI Agents & Software Platforms",
         content:
-          "Empower your projects with Airdb's cutting-edge AI tools. Experience enhanced efficiency in business operations with our sophisticated automated solutions.",
+          "Ship RAG knowledge AI agents, automated business workflows, global web portals, and connected API platforms. Built on modular architecture with clear USD milestone delivery, full custom code ownership, and optional 15%–18% annual maintenance (AMC).",
         svg: "tools",
         src: tools,
-        alt: "Screenshot of Airdb's AI tooling interface",
+        alt: "Conceptual illustration of AI workflow agents and business software platforms",
         first: true,
       },
       {
-        heading: "Intuitive Dashboards",
+        heading: "Global Cloud & Infrastructure Operations",
         content:
-          "Navigate with ease using Airdb's intuitive dashboards. Set up and oversee your application seamlessly, with user-friendly interfaces designed for quick and effective workflow management.",
+          "Keep multi-region production workloads resilient with predictable monthly USD plans covering AWS/GCP/Azure/AliCloud environments, Linux hosts, API gateways & WAF protection, Microsoft 365 / Workspace management, monitoring, and cross-timezone support.",
         svg: "dashboard",
         src: dashboard,
-        alt: "A screenshot or graphic representation of the intuitive dashboard",
+        alt: "Conceptual illustration of cloud infrastructure monitoring and operations",
         second: true,
       },
       {
-        heading: "Robust Features",
+        heading: "Technical Leadership & Architecture",
         content:
-          "Minimize complexity, maximize productivity, ensuring your business operates smoothly and efficiently. Designed with resilience and scalability in mind, these features provide the foundation for secure, efficient, and adaptable solutions that can grow alongside your needs.",
+          "Access ongoing CTO-level system design, AI stack governance, engineering & security reviews, and international data privacy alignment (GDPR, PDPA & audit readiness)—without full-time executive hiring overhead.",
         svg: "house",
         src: construction,
-        alt: "Screenshot of Airdb's project management interface",
+        alt: "Conceptual illustration of technical architecture and global security governance",
       },
     ]}
   />
 
   <PricingSection pricing={pricing} />
 
-  <FAQ title="Frequently<br />asked questions" faqs={faqs} />
+  <FAQ title="Plans & Global Delivery<br />FAQ" faqs={faqs} />
 
   <HeroSectionAlt
-    title="Learn. Build. Grow. Earn. Together."
-    subTitle="With airdb's higher technologies, you can grow faster with in a stable and secure platform. Start today, and let’s build your path to success together."
+    title="Build Your Next AI & Cloud Capability With Airdb"
+    subTitle="Share your product or operational goals, current stack, and target timeline. Our global engineering team will propose a clear architecture and unified USD plan."
+    primaryBtn="Start a Conversation"
+    primaryBtnURL="/contact"
     url="https://github.com/airdb"
+    githubBtnTitle="Explore Airdb on GitHub"
   />
 </MainLayout>

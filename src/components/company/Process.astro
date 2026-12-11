@@ -1,0 +1,28 @@
+---
+import { getCompanyCopy } from "@data/company";
+import type { Locale } from "@/lib/localization";
+interface Props {
+  locale: Locale;
+}
+const c = getCompanyCopy(Astro.props.locale);
+---
+
+<ol class="cs-process">
+  {
+    c.steps.map((step, index) => (
+      <li class="cs-step">
+        <>
+          <span class="cs-number" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+          <p class="cs-outcome">
+            {c.stepOutput}
+            <strong>{step.output}</strong>
+          </p>
+        </>
+      </li>
+    ))
+  }
+</ol>

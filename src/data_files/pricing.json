@@ -1,60 +1,113 @@
 {
-  "title": "Simple, Transparent Pricing",
-  "subTitle": "Boost efficiency with Airdb's clear, value-driven plans.",
-  "thirdOption": "Need something bigger?",
-  "btnText": "Get a Custom Quote",
+  "badge": "Global Unified USD Pricing · Product-Grade Engineering",
+  "title": "Simple, Unified Global Plans & Pricing (USD)",
+  "subTitle": "Whether your team operates in North America, Europe, APAC, or across multiple regions—choose a monthly operations plan, a milestone-based AI & software build, or ongoing architectural leadership in unified USD.",
+  "currencyNotice": "All commercial plans and quotes are unified in US Dollars (USD) worldwide and exclude applicable local taxes (VAT / GST).",
+  "thirdOption": "Planning a multi-region platform, enterprise AI deployment, or custom architecture?",
+  "btnText": "Request a Custom Plan",
   "plans": [
     {
-      "name": "Basic Service",
-      "description": "Best for individuals and small teams getting started",
-      "price": "99",
-      "cents": ".00",
-      "billingFrequency": "USD / monthly",
+      "name": "Cloud & IT Operations",
+      "engagementType": "Monthly Operations Plan",
+      "description": "Predictable ongoing cloud infrastructure, security, and workplace IT operations for 10–100 person global teams",
+      "pricePrefix": "From",
+      "price": "$500",
+      "cents": "",
+      "billingFrequency": "USD / month",
+      "tierSummary": "Compact teams from $500/mo · Multi-cloud / growing teams $1,100–$3,300/mo (or $45–$90/user/mo)",
       "features": [
-        "Standard support",
-        "One-stop corporate IT services",
-        "Website hosting solution",
-        "Access to core AI tools",
-        "Community forum access"
+        "Cross-timezone remote infrastructure & workplace IT support",
+        "AWS / GCP / Azure / AliCloud, Linux, API gateway & WAF monitoring",
+        "Microsoft 365 / Google Workspace & access lifecycle management",
+        "Monthly architecture health, security patching & asset review",
+        "Automated backups, SSL lifecycle & uptime alerting"
       ],
-      "purchaseBtnTitle": "Discuss this plan",
+      "idealFor": "Best for: Distributed or growing teams wanting reliable cloud & IT operations without dedicated ops headcount",
+      "purchaseBtnTitle": "Explore Operations Plan",
       "purchaseLink": "/contact",
       "highlight": false
     },
     {
-      "name": "Growth Plan",
-      "description": "Best for growing teams that need dedicated AI and data support",
-      "price": "349",
-      "cents": ".00",
-      "billingFrequency": "USD / monthly",
+      "name": "AI & Custom Platform Build",
+      "engagementType": "Milestone-Based Build",
+      "description": "End-to-end engineering for AI agents, business software platforms, web portals, and system integrations",
+      "pricePrefix": "From",
+      "price": "$9,000",
+      "cents": "",
+      "billingFrequency": "USD / project",
+      "tierSummary": "Web portals from $3,500 · AI Agents & business systems $9k–$28k · Enterprise SaaS / ERP $35k+",
       "features": [
-        "Priority support",
-        "Dedicated AI copilot workspace",
-        "Data pipeline integration",
-        "Monthly performance & usage reports",
-        "Up to 5 team seats included"
+        "Dedicated principal architect leading system design & UAT sign-off",
+        "Milestone-based USD billing with locked scope & clear deliverables",
+        "AI RAG agents, custom Web/mobile platforms & API integration",
+        "100% custom source-code ownership, CI/CD pipelines & technical docs",
+        "30-day post-launch warranty + optional 15%–18%/yr AMC"
       ],
-      "purchaseBtnTitle": "Discuss this plan",
+      "idealFor": "Best for: Product or digital initiatives requiring clear deliverables and locked upfront budgets",
+      "purchaseBtnTitle": "Scope Your Build",
       "purchaseLink": "/contact",
       "highlight": true,
-      "badge": "Best value"
+      "badge": "Most Popular"
     },
     {
-      "name": "Professional Technical Adviser",
-      "description": "Best for large scale uses",
-      "price": "999",
-      "cents": ".00",
-      "billingFrequency": "USD / monthly",
+      "name": "Fractional CTO & Architecture",
+      "engagementType": "Monthly Technical Leadership",
+      "description": "Executive technical direction, AI & cloud architecture design, and global security governance on demand",
+      "pricePrefix": "From",
+      "price": "$2,000",
+      "cents": "",
+      "billingFrequency": "USD / month",
+      "tierSummary": "Scales by weekly involvement ($2,000–$7,000/mo) · Zero executive hiring overhead or equity dilution",
       "features": [
-        "Premium priority support",
-        "CTO/CIO/CISO/DPO as a service",
-        "Exclusive content & deals",
-        "High-level security & compliance technical solutions",
-        "Unlimited team seats"
+        "Dedicated senior architect / Fractional CTO leadership allocation",
+        "Product & AI architecture roadmap, stack selection & cloud FinOps",
+        "Engineering code reviews, technical due diligence & vendor evaluation",
+        "Global data privacy & security alignment (GDPR, PDPA & audit readiness)",
+        "Bi-weekly leadership syncs & priority incident escalation"
       ],
-      "purchaseBtnTitle": "Discuss this plan",
+      "idealFor": "Best for: Global companies needing senior architectural ownership & security readiness",
+      "purchaseBtnTitle": "Schedule Architecture Sync",
       "purchaseLink": "/contact",
       "highlight": false
     }
-  ]
+  ],
+  "flexibleModesTitle": "Flexible Engineering Sprints & Dedicated Capacity",
+  "flexibleModes": [
+    {
+      "name": "Engineering Sprints & On-Demand Support",
+      "rate": "$400 – $650 / day · On-demand $90 – $150 / hr",
+      "description": "Ideal for AI proof-of-concept sprints, system architecture reviews, agile feature iterations when scope is evolving, or urgent production troubleshooting across time zones (2-hour minimum for ad-hoc support)."
+    },
+    {
+      "name": "Dedicated Product Engineers",
+      "rate": "From $2,400 – $4,300 / engineer / month",
+      "description": "Embed full-time software & AI engineers operating under Airdb's global engineering and code quality standards to accelerate your product roadmap—without lengthy hiring cycles or long-term payroll lock-in."
+    }
+  ],
+  "boundaries": {
+    "title": "Transparent Scope & Cost Boundaries",
+    "subTitle": "Every Airdb agreement clarifies these five operational boundaries upfront so your USD budget stays predictable worldwide:",
+    "items": [
+      {
+        "heading": "1. Onboarding & Environment Takeover",
+        "detail": "New deployments include standard setup. Legacy system cleanup, undocumented server takeovers, or full asset audits are scoped upfront (typically 0.5–1× monthly plan one-off)."
+      },
+      {
+        "heading": "2. Remote-First & Hub Onsite Support",
+        "detail": "All plans include remote-first global support across time zones. Where physical onsite assistance is requested in supported hub cities, visits are billed transparently ($110–$190/visit or travel at cost)."
+      },
+      {
+        "heading": "3. Cloud, SaaS & AI Token Accounts",
+        "detail": "AWS/GCP/Azure/AliCloud, Microsoft 365, Google Workspace, domains/SSL, EDR tools, and LLM API usage remain under your own corporate accounts and are paid directly to providers at cost."
+      },
+      {
+        "heading": "4. Scope Changes (CR)",
+        "detail": "Milestone builds lock deliverables to an agreed specification. New features outside the initial scope are estimated via written Change Requests at agreed sprint/hourly rates before execution."
+      },
+      {
+        "heading": "5. Annual Maintenance (AMC) & Regulated Workloads",
+        "detail": "Post-warranty software upkeep (patches, bug fixes, SSL/API updates) is optional at 15%–18% of build value/year. Fintech, healthcare, cross-border compliance, or third-party pen-test scopes are sized explicitly."
+      }
+    ]
+  }
 }

@@ -1,18 +1,24 @@
 ---
 // Import the necessary dependencies
 import GithubBtn from "@components/ui/buttons/GithubBtn.astro";
+import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 
 // Define props from Astro
-const { title, subTitle, url } = Astro.props;
+const { title, subTitle, url, primaryBtn, primaryBtnURL, githubBtnTitle } =
+  Astro.props;
 
 const btnTitle =
-  Astro.currentLocale === "zh-CN" ? "前往 GitHub" : "Continue with Github";
+  githubBtnTitle ??
+  (Astro.currentLocale === "zh-CN" ? "前往 GitHub" : "Continue with Github");
 
 // Define TypeScript interface for props
 interface Props {
   title: string;
   subTitle?: string;
   url?: string;
+  primaryBtn?: string;
+  primaryBtnURL?: string;
+  githubBtnTitle?: string;
 }
 ---
 
@@ -135,11 +141,14 @@ interface Props {
       )
     }
   </div>
-  <!-- Github Button -->
+  <!-- Action Buttons -->
   {
-    url && (
-      <div class="mt-8 flex justify-center gap-3">
-        <GithubBtn url={url} title={btnTitle} />
+    (primaryBtn || url) && (
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        {primaryBtn && primaryBtnURL && (
+          <PrimaryCTA title={primaryBtn} url={primaryBtnURL} />
+        )}
+        {url && <GithubBtn url={url} title={btnTitle} />}
       </div>
     )
   }

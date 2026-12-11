@@ -1,0 +1,38 @@
+---
+import { engineeringProjects, getCompanyCopy } from "@data/company";
+import type { Locale } from "@/lib/localization";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = getCompanyCopy(locale);
+---
+
+<h2 class="cs-title">{c.proofTitle}</h2><p class="cs-lead">{c.proofIntro}</p>
+<div class="cs-repositories">
+  {
+    engineeringProjects.map((project) => (
+      <article class="cs-repo">
+        <>
+          <small>{project.category}</small>
+          <h3>{project.name}</h3>
+          <p>{locale === "zh-CN" ? project.zh : project.en}</p>
+          <a
+            class="cs-link"
+            href={project.url}
+            aria-label={`${c.repository}: ${project.name}`}
+          >
+            {c.repository} <span aria-hidden="true">↗</span>
+          </a>
+        </>
+      </article>
+    ))
+  }
+</div>
+<div class="cs-proof-bottom">
+  <p class="cs-note">{c.proofNote}</p><a
+    class="cs-link"
+    href="https://github.com/airdb"
+    >{c.allCode} <span aria-hidden="true">↗</span></a
+  >
+</div>

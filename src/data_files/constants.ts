@@ -2,9 +2,9 @@ import ogImageSrc from "@images/social.png";
 
 export const SITE = {
   title: "airdb",
-  tagline: "AI-Native Copilots & Data Solutions",
-  description: "Airdb is an AI-native company delivering intelligent copilots and a full spectrum of data, cloud, and security services. Start exploring and contact our sales team to see how we can help your business grow.",
-  description_short: "Airdb delivers AI-native copilots and data, cloud, and security services to help businesses grow.",
+  tagline: "AI-Native Agents & Data Solutions",
+  description: "Airdb is an AI-native company delivering intelligent AI agents and a full spectrum of data, cloud, and security services. Start exploring and contact our sales team to see how we can help your business grow.",
+  description_short: "Airdb delivers AI-native agents and data, cloud, and security services to help businesses grow.",
   url: "https://airdb.com",
   author: "Airdb",
 };
@@ -33,7 +33,7 @@ export const OG = {
   locale: "en_US",
   type: "website",
   url: SITE.url,
-  title: `${SITE.title}: AI Copilots & Data Solutions`,
-  description: "Equip your business with Airdb's AI-native copilots and data, cloud, and security services. Trusted by industry leaders, Airdb offers simplicity, affordability, and reliability. Experience the difference with user-centric design and cutting-edge technology. Start exploring now!",
+  title: `${SITE.title}: AI Agents & Data Solutions`,
+  description: "Equip your business with Airdb's AI-native agents and data, cloud, and security services. Trusted by industry leaders, Airdb offers simplicity, affordability, and reliability. Experience the difference with user-centric design and cutting-edge technology. Start exploring now!",
   image: ogImageSrc,
 };

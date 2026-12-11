@@ -50,7 +50,7 @@ for (const file of files) {
 for (const slug of ['post-1', 'post-2', 'post-3']) {
   const html = readFileSync(`dist/zh-cn/blog/en/${slug}/index.html`, 'utf8');
   assert.ok(html.includes('英文原文'), `${slug}: English original label`);
-  assert.ok(html.includes('mailto:support@airdb.cn?subject='), `${slug}: article feedback link`);
+  assert.ok(html.includes('mailto:info@airdb.com?subject='), `${slug}: article feedback link`);
   assert.ok(!html.includes('Was this article helpful'), `${slug}: inert feedback removed`);
 }
 const listing = readFileSync('dist/zh-cn/blog/index.html', 'utf8');

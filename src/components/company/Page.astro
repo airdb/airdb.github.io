@@ -1,0 +1,242 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import Architecture from "./Architecture.astro";
+import Services from "./Services.astro";
+import Engineering from "./Engineering.astro";
+import Process from "./Process.astro";
+import ContactBand from "./ContactBand.astro";
+import Faq from "./Faq.astro";
+import { getCompanyCopy, companyPath, enquiryLink } from "@data/company";
+import type { Locale } from "@/lib/localization";
+import "./company.css";
+interface Props {
+  locale: Locale;
+  page: "solutions" | "products" | "how-we-work" | "about" | "contact";
+}
+const { locale, page } = Astro.props;
+const c = getCompanyCopy(locale);
+const titles = {
+  solutions: c.servicesPageTitle,
+  products: c.productsTitle,
+  "how-we-work": c.workTitle,
+  about: c.aboutPageTitle,
+  contact: c.contactTitle,
+};
+const descriptions = {
+  solutions: c.servicesPageIntro,
+  products: c.productsIntro,
+  "how-we-work": c.workIntro,
+  about: c.aboutIntro,
+  contact: c.contactText,
+};
+const productSlugs = ["a145", "a765", "b203", "f303"];
+---
+
+<MainLayout
+  title={`${titles[page]} | Airdb`}
+  meta={descriptions[page]}
+  lang={locale}
+>
+  <div class="company">
+    <section class="cs-section cs-page-head">
+      <h1>{titles[page]}</h1><p class="cs-lead">{descriptions[page]}</p>
+      {
+        page !== "contact" && (
+          <div class="cs-actions">
+            <a class="cs-button" href={companyPath("contact", locale)}>
+              {c.primary}
+              <span aria-hidden="true">↗</span>
+            </a>
+            {page === "solutions" && (
+              <a
+                class="cs-button secondary"
+                href={companyPath("how-we-work", locale)}
+              >
+                {c.secondary}
+              </a>
+            )}
+          </div>
+        )
+      }
+    </section>
+    {
+      page === "solutions" && (
+        <>
+          <section class="cs-section" style="padding-top:0">
+            <Services locale={locale} detailed />
+          </section>
+          <section class="cs-section cs-divider cs-split">
+            <>
+              <div>
+                <>
+                  <h2 class="cs-title">{c.architectureTitle}</h2>
+                  <p class="cs-lead">{c.processIntro}</p>
+                  <a
+                    class="cs-link cs-process-link"
+                    href={companyPath("products", locale)}
+                  >
+                    {c.productsTitle} <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              </div>
+              <Architecture locale={locale} />
+            </>
+          </section>
+          <section class="cs-section cs-divider">
+            <Faq locale={locale} />
+          </section>
+        </>
+      )
+    }
+    {
+      page === "products" && (
+        <section class="cs-section" style="padding-top:0">
+          <>
+            <ul class="cs-capabilities">
+              {productSlugs.map((slug, index) => (
+                <li class="cs-capability">
+                  <a href={companyPath(`products/${slug}`, locale)}>
+                    <div>
+                      <span class="cs-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h2>{c.productNames[index]}</h2>
+                      <p>{c.productDescriptions[index]}</p>
+                    </div>
+                    <span class="cs-link">
+                      {c.productDetails} <span aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="cs-note cs-spaced">{c.productsNote}</p>
+          </>
+        </section>
+      )
+    }
+    {
+      page === "how-we-work" && (
+        <>
+          <section class="cs-section" style="padding-top:0">
+            <Process locale={locale} />
+          </section>
+          <section class="cs-section cs-divider">
+            <>
+              <h2 class="cs-title">{c.workBoundariesTitle}</h2>
+              <div class="cs-content-grid">
+                {c.workBoundaries.map((item) => (
+                  <article class="cs-content-panel">
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          </section>
+          <section class="cs-section cs-divider">
+            <Faq locale={locale} />
+          </section>
+        </>
+      )
+    }
+    {
+      page === "about" && (
+        <>
+          <section class="cs-section cs-split" style="padding-top:0">
+            <>
+              <div>
+                <>
+                  <h2 class="cs-title">{c.aboutScope}</h2>
+                  <p class="cs-lead">{c.aboutText}</p>
+                </>
+              </div>
+              <div>
+                {c.aboutPrinciples.map((item) => (
+                  <article class="cs-principle">
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </article>
+                ))}
+              </div>
+            </>
+          </section>
+          <section class="cs-section cs-divider">
+            <Engineering locale={locale} />
+          </section>
+          <section class="cs-section cs-divider">
+            <>
+              <h2 class="cs-title">{c.location}</h2>
+              <p class="cs-lead">{c.officeNote}</p>
+              <address class="cs-address">
+                8 Eu Tong Sen Street #16-81
+                <br />
+                Clarke Quay Central, Singapore 059818
+              </address>
+            </>
+          </section>
+        </>
+      )
+    }
+    {
+      page === "contact" && (
+        <section class="cs-section cs-contact-grid" style="padding-top:1rem">
+          <div>
+            <>
+              <h2 class="cs-title">{c.contactPrepare}</h2>
+              <ol class="cs-prompts">
+                {c.contactPrompts.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ol>
+              <div class="cs-actions">
+                <a class="cs-button" href={enquiryLink(locale)}>
+                  {c.email}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <p class="cs-note cs-spaced">{c.emailNote}</p>
+              <a
+                class="cs-link cs-email cs-process-link"
+                href="mailto:info@airdb.com"
+              >
+                info@airdb.com
+              </a>
+              <p class="cs-note">{c.emailFallback}</p>
+            </>
+          </div>
+          <div>
+            <>
+              <article class="cs-content-panel">
+                <>
+                  <h2>{c.contactNextTitle}</h2>
+                  <p>{c.contactNext}</p>
+                </>
+              </article>
+              <p class="cs-note cs-spaced">
+                {c.contactPrivacy}{" "}
+                <a
+                  class="cs-link"
+                  href={companyPath("about/privacy-policy", locale)}
+                >
+                  {c.privacy}
+                </a>
+              </p>
+              <h2 class="cs-spaced" style="font-weight:600">
+                {c.contactAddress}
+              </h2>
+              <address class="cs-address">
+                {c.location}
+                <br />8 Eu Tong Sen Street #16-81
+                <br />
+                Clarke Quay Central, Singapore 059818
+              </address>
+              <p class="cs-note cs-spaced">{c.officeNote}</p>
+            </>
+          </div>
+        </section>
+      )
+    }
+    {page !== "contact" && <ContactBand locale={locale} />}
+  </div>
+</MainLayout>

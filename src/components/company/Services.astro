@@ -1,0 +1,59 @@
+---
+import { getCompanyCopy, companyPath } from "@data/company";
+import type { Locale } from "@/lib/localization";
+interface Props {
+  locale: Locale;
+  detailed?: boolean;
+}
+const { locale, detailed = false } = Astro.props;
+const c = getCompanyCopy(locale);
+const Heading = detailed ? "h2" : "h3";
+const Subheading = detailed ? "h3" : "h4";
+---
+
+<div class="cs-service-list">
+  {
+    c.services.map((service, index) => (
+      <article class="cs-service" id={service.id}>
+        <div>
+          <>
+            <div class="cs-service-heading">
+              <>
+                <span class="cs-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <Heading>{service.title}</Heading>
+              </>
+            </div>
+            <p class="cs-tags">{service.tags}</p>
+          </>
+        </div>
+        <div>
+          <>
+            <p class="cs-problem">{service.problem}</p>
+            <p>{service.description}</p>
+          </>
+          {detailed ? (
+            <div class="cs-deliverables">
+              <Subheading>{c.deliverables}</Subheading>
+              <ul>
+                {service.outputs.map((output) => (
+                  <li>{output}</li>
+                ))}
+              </ul>
+              <Subheading class="cs-spaced">{c.boundaries}</Subheading>
+              <p>{service.scope}</p>
+            </div>
+          ) : (
+            <a
+              class="cs-link cs-process-link"
+              href={`${companyPath("solutions", locale)}#${service.id}`}
+            >
+              {c.more} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>

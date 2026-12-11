@@ -1,29 +1,29 @@
 {
-  "subTitle": "Ask us anything about our brand and products, and get factual responses.",
+  "subTitle": "Clear answers on our global engineering delivery, unified USD billing, scope boundaries, and ongoing system maintenance.",
   "faqs": [
     {
-      "question": "What's included in the Basic Service plan?",
-      "answer": "The Basic Service plan covers essential AI-powered tools and website hosting for small-scale needs, including standard support and access to core Airdb features. It's a curated starting point for teams getting started with AI in their workflows."
+      "question": "How does Airdb achieve 30%–40% better cost efficiency while delivering enterprise quality?",
+      "answer": "Traditional single-market builds in high-cost tech hubs carry steep overhead. Airdb combines reusable AI, security gateway, and cloud engineering modules with senior architectural leadership and globally distributed R&D execution—giving you product-grade engineering quality with 30%–40% leaner overall economics."
     },
     {
-      "question": "Can I upgrade from Basic Service to the Professional plan?",
-      "answer": "Absolutely! You can upgrade at any time to access a wider range of premium features, enjoy priority customer support, and receive exclusive content. Contact our support team for a seamless transition."
+      "question": "Why are all plans priced in USD, and how are international taxes (VAT / GST) handled?",
+      "answer": "Because we serve teams across North America, Europe, APAC, and multi-region organizations, all commercial quotations and agreements are unified in US Dollars (USD) for consistency and predictability. Listed prices exclude applicable local taxes (such as VAT or GST), which are stated explicitly on formal proposals based on your billing jurisdiction."
     },
     {
-      "question": "What discounts are available for enterprise or bulk agreements?",
-      "answer": "Enterprise customers are entitled to exclusive discounts, the percentage of which may vary depending on scale. Get in touch with us to discuss your needs, and we'll provide a tailored quote."
+      "question": "Are cloud servers (AWS/GCP/Azure), Microsoft 365, and AI API tokens included in the plan fee?",
+      "answer": "Third-party cloud resources, SaaS subscriptions (Microsoft 365, Google Workspace), EDR security licenses, domains/SSL, and LLM API usage are provisioned directly under your company's own accounts and paid at cost to the providers. You retain 100% ownership of your global infrastructure with zero reseller markup."
     },
     {
-      "question": "What kind of customer support can I expect?",
-      "answer": "All our customers receive dedicated email support. With Basic Service you'll receive our standard support, while the Professional plan upgrades you to priority support, meaning faster response times and specialized assistance."
+      "question": "How do cross-timezone collaboration and evolving product requirements work?",
+      "answer": "We collaborate through structured async documentation, shared repositories, and overlapping sync windows across APAC, Europe, and the Americas. If scope is still taking shape, you can start with a short AI PoC or Architecture Sprint (on a daily sprint rate) before locking a milestone build. During a fixed-scope build, new additions are handled transparently via written Change Requests (CR)."
     },
     {
-      "question": "How current are the online resources and documentation?",
-      "answer": "We regularly update our documentation and guides to reflect the latest developments in AI, data, and security, as well as new product features. Our material aims to be comprehensive and user-friendly for all skill levels."
+      "question": "How do you address international data privacy, security compliance, and regulated workloads?",
+      "answer": "We engineer applications and multi-region cloud environments around global privacy and security standards—including GDPR, PDPA, gateway/WAF hardening, and least-privilege access controls—and can scope dedicated effort for fintech, healthcare, audit logging, or third-party penetration testing."
     },
     {
-      "question": "Does Airdb offer services for large-scale enterprise projects?",
-      "answer": "Yes, our Enterprise Solutions are designed for larger companies requiring comprehensive services. We provide consultation, planning, and technical implementation, as well as staffing solutions for substantial projects. Contact us for a customized quote."
+      "question": "Who owns the source code, and how does ongoing maintenance (AMC) work after launch?",
+      "answer": "Upon final milestone settlement, custom source code, CI/CD deployment scripts, and technical documentation belong to your company. Every milestone build includes a 30-day post-launch warranty; thereafter, you can opt into an Annual Maintenance Plan (AMC at 15%–18% of build value/year covering patches, bug fixes, and SSL/API updates) or a monthly Cloud & IT Operations Plan."
     }
   ]
 }

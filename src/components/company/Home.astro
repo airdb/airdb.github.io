@@ -1,0 +1,76 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import Architecture from "./Architecture.astro";
+import Services from "./Services.astro";
+import Engineering from "./Engineering.astro";
+import Process from "./Process.astro";
+import ContactBand from "./ContactBand.astro";
+import Faq from "./Faq.astro";
+import { getCompanyCopy, companyPath } from "@data/company";
+import type { Locale } from "@/lib/localization";
+import "./company.css";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = getCompanyCopy(locale);
+---
+
+<MainLayout title={c.homeTitle} meta={c.description} lang={locale}>
+  <div class="company">
+    <section class="cs-section cs-hero">
+      <div>
+        <h1><span>{c.hero[0]}</span><span>{c.hero[1]}</span></h1><p
+          class="cs-lead"
+        >
+          {c.intro}
+        </p>
+        <div class="cs-actions">
+          <a class="cs-button" href={companyPath("contact", locale)}
+            >{c.primary}<span aria-hidden="true">↗</span></a
+          ><a
+            class="cs-button secondary"
+            href={companyPath("how-we-work", locale)}>{c.secondary}</a
+          >
+        </div>
+        <div
+          class="cs-hero-context"
+          aria-label={locale === "zh-CN"
+            ? "工程方向"
+            : "Engineering disciplines"}
+        >
+          <span>Go &amp; APIs</span><span>Cloud &amp; Integration</span>
+        </div>
+      </div>
+      <Architecture locale={locale} />
+    </section>
+    <section class="cs-section cs-divider" id="services">
+      <h2 class="cs-title">{c.servicesTitle}</h2><p class="cs-lead">
+        {c.servicesIntro}
+      </p><Services locale={locale} />
+    </section>
+    <section class="cs-section cs-divider" id="engineering">
+      <Engineering locale={locale} />
+    </section>
+    <section class="cs-section cs-divider" id="how-we-work">
+      <h2 class="cs-title">{c.processTitle}</h2><p class="cs-lead">
+        {c.processIntro}
+      </p><Process locale={locale} /><a
+        class="cs-link cs-process-link"
+        href={companyPath("how-we-work", locale)}
+        >{c.processLink} <span aria-hidden="true">↗</span></a
+      >
+    </section>
+    <section class="cs-section cs-divider cs-split">
+      <h2 class="cs-title">{c.aboutTitle}</h2><div>
+        <p class="cs-lead" style="margin-top:0">{c.aboutText}</p><a
+          class="cs-link cs-process-link"
+          href={companyPath("about", locale)}
+          >{c.aboutLink} <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </section>
+    <section class="cs-section cs-divider"><Faq locale={locale} /></section>
+    <ContactBand locale={locale} />
+  </div>
+</MainLayout>
