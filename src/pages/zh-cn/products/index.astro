@@ -1,6 +1,7 @@
 ---
 // Importing necessary components
 import MainLayout from "@/layouts/MainLayout.astro";
+import RustBoxFeature from "@components/products/RustBoxFeature.astro";
 import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import CardSmall from "@components/ui/cards/CardSmall.astro";
 import CardWide from "@components/ui/cards/CardWide.astro";
@@ -22,21 +23,21 @@ const product: CollectionEntry<"products">[] = (
 // Define variables for page content
 const title: string = "产品与核心能力";
 const subTitle: string =
-  "基于模块化 AI 原生工程与云安全技术积累，为全球企业提供工作流 AI Agent、安全网关、对话助手与国际化 Web 平台。";
+  "了解 Airdb 自研的 RustBox Linux，以及工作流 AI Agent、API 网关与 Web 平台能力。";
 
 const pageTitle: string = `产品与服务 | ${SITE.title}`;
 ---
 
 <MainLayout
   title={pageTitle}
+  meta={subTitle}
   structuredData={{
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://airdb.com/zh-cn/products",
     url: "https://airdb.com/zh-cn/products",
     name: pageTitle,
-    description:
-      "探索 Airdb 的模块化 AI 原生产品，涵盖企业 AI Agent、安全网关、智能对话助手与云端 Web 平台。",
+    description: subTitle,
     isPartOf: {
       "@type": "WebSite",
       url: "https://airdb.com",
@@ -68,6 +69,7 @@ const pageTitle: string = `产品与服务 | ${SITE.title}`;
         <PrimaryCTA title="联系我们" url="/zh-cn/contact" noArrow={true} />
       </div>
     </div>
+    <RustBoxFeature locale="zh-CN" class="mb-8 sm:mb-10" />
     <!--Displaying products in alternating styles. Alternative product gets different card styling.-->
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
       {

@@ -1,6 +1,7 @@
 ---
 // Importing necessary components
 import MainLayout from "@/layouts/MainLayout.astro";
+import RustBoxFeature from "@components/products/RustBoxFeature.astro";
 import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
 import CardSmall from "@components/ui/cards/CardSmall.astro";
 import CardWide from "@components/ui/cards/CardWide.astro";
@@ -22,21 +23,21 @@ const product: CollectionEntry<"products">[] = (
 // Define variables for page content
 const title: string = "Products";
 const subTitle: string =
-  "Explore Airdb's modular AI-native products—from workflow AI agents and conversational assistants to secure API gateways and global web platforms.";
+  "Explore RustBox Linux and Airdb’s capabilities in AI agents, API gateways, and web platforms.";
 
 const pageTitle: string = `Products | ${SITE.title}`;
 ---
 
 <MainLayout
   title={pageTitle}
+  meta={subTitle}
   structuredData={{
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://airdb.com/products",
     url: "https://airdb.com/products",
     name: pageTitle,
-    description:
-      "Explore the range of Airdb AI-native products, gateways, and cloud platforms.",
+    description: subTitle,
     isPartOf: {
       "@type": "WebSite",
       url: "https://airdb.com",
@@ -68,6 +69,7 @@ const pageTitle: string = `Products | ${SITE.title}`;
         <PrimaryCTA title="Contact us" url="/contact" noArrow={true} />
       </div>
     </div>
+    <RustBoxFeature locale="en" class="mb-8 sm:mb-10" />
     <!--Displaying products in alternating styles. Alternative product gets different card styling.-->
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6 xl:gap-8">
       {

@@ -1,6 +1,7 @@
 ---
 // Import the necessary components
 import MainLayout from "@/layouts/MainLayout.astro";
+import RustBoxFeature from "@components/products/RustBoxFeature.astro";
 import HeroSection from "@components/sections/landing/HeroSection.astro";
 import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
 import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro";
@@ -19,7 +20,7 @@ import pillarCloudOps from "@images/home/pillar-cloud-ops.png";
 
 <MainLayout
   title="Airdb | AI-Native Applications, Enterprise Software and Cloud Systems"
-  meta="Airdb builds AI-native workflow applications, enterprise software platforms, and resilient cloud and security infrastructure for global teams with unified USD plans."
+  meta="Airdb builds AI applications, enterprise software, and cloud infrastructure. Explore RustBox Linux, our customizable runtime for AI agent sandboxes."
 >
   <HeroSection
     eyebrow="AI-Native Engineering · Global USD Delivery"
@@ -32,6 +33,11 @@ import pillarCloudOps from "@images/home/pillar-cloud-ops.png";
     secondaryBtnURL="/contact"
     src={heroImage}
     alt="Overview of Airdb AI-native applications, software platforms, and global cloud systems"
+  />
+
+  <RustBoxFeature
+    locale="en"
+    class="mx-auto max-w-[85rem] px-4 pb-6 sm:px-6 lg:px-8"
   />
 
   <FeaturesGeneral

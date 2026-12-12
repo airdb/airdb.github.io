@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import PrimaryCTA from "@components/ui/buttons/PrimaryCTA.astro";
+import SecondaryCTA from "@components/ui/buttons/SecondaryCTA.astro";
+import { rustbox, rustboxCopy } from "@data/rustbox";
+import { getLocalizedPath, type Locale } from "@/lib/localization";
+import artwork from "@images/products/rustbox.png";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const copy = rustboxCopy[locale];
+const productUrl = getLocalizedPath(rustbox.path, locale);
+---
+
+<section aria-labelledby="rustbox-feature-title" class={className}>
+  <div
+    class="grid gap-6 rounded-2xl border border-neutral-300/80 bg-neutral-100 p-5 sm:p-8 md:grid-cols-2 md:items-center lg:gap-12 dark:border-neutral-700/80 dark:bg-neutral-900"
+  >
+    <div class="min-w-0">
+      <p
+        class="mb-2 text-sm font-semibold text-yellow-800 dark:text-yellow-400"
+      >
+        {copy.label}
+      </p>
+      <h2
+        id="rustbox-feature-title"
+        class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl dark:text-neutral-100"
+      >
+        {rustbox.name}
+      </h2>
+      <p
+        class="mt-3 text-lg font-semibold text-neutral-800 dark:text-neutral-200"
+      >
+        {copy.tagline}
+      </p>
+      <p
+        class="mt-3 max-w-prose text-pretty leading-relaxed text-neutral-600 dark:text-neutral-400"
+      >
+        {copy.summary}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <PrimaryCTA title={copy.details} url={productUrl} />
+        <SecondaryCTA title={copy.source} url={rustbox.repository} />
+      </div>
+    </div>
+    <Image
+      src={artwork}
+      alt=""
+      format="avif"
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 1440px) 600px, (min-width: 768px) 44vw, 100vw"
+      class="aspect-[4/3] w-full rounded-xl border border-neutral-300/70 object-cover dark:border-neutral-700/80"
+    />
+  </div>
+</section>

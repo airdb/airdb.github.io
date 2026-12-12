@@ -1,6 +1,7 @@
 ---
 // Import the necessary components
 import MainLayout from "@/layouts/MainLayout.astro";
+import RustBoxFeature from "@components/products/RustBoxFeature.astro";
 import HeroSection from "@components/sections/landing/HeroSection.astro";
 import HeroSectionAlt from "@components/sections/landing/HeroSectionAlt.astro";
 import FeaturesGeneral from "@components/sections/features/FeaturesGeneral.astro";
@@ -19,7 +20,7 @@ import pillarCloudOps from "@images/home/pillar-cloud-ops.png";
 
 <MainLayout
   title="Airdb | 面向全球的 AI 原生应用、企业软件平台与云基础设施"
-  meta="Airdb 面向全球企业打造 AI 原生工作流应用、核心软件平台及高可靠云与安全基础设施，提供统一、清晰透明的 USD 方案定价。"
+  meta="Airdb 面向全球企业建设 AI 应用、企业软件与云基础设施。了解自研 RustBox Linux，为 AI Agent 沙箱提供可定制的 Linux 用户态。"
 >
   <HeroSection
     eyebrow="AI 原生工程 · 全球美元统一计价"
@@ -32,6 +33,11 @@ import pillarCloudOps from "@images/home/pillar-cloud-ops.png";
     secondaryBtnURL="/zh-cn/contact"
     src={heroImage}
     alt="Airdb 面向全球的 AI 原生应用、企业软件平台与云系统概览"
+  />
+
+  <RustBoxFeature
+    locale="zh-CN"
+    class="mx-auto max-w-[85rem] px-4 pb-6 sm:px-6 lg:px-8"
   />
 
   <FeaturesGeneral
