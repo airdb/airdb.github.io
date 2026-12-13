@@ -1,0 +1,391 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import MainLayout from "@/layouts/MainLayout.astro";
+import RustBoxFeature from "@components/products/RustBoxFeature.astro";
+import { getLocalizedPath, type Locale } from "@/lib/localization";
+import hero from "@images/home/hero-ai-cloud.png";
+import architecture from "@images/home/banner-modular-foundation.png";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh-CN";
+const t = (en: string, cn: string) => (zh ? cn : en);
+const path = (route: string) => getLocalizedPath(route, locale);
+const intro = t(
+  "Airdb builds AI agents, cloud infrastructure and open-source tools for teams bringing AI into production.",
+  "我们用智能体和开源工具连接企业知识库与业务系统，帮助团队把 AI 应用部署到生产环境。",
+);
+const products = [
+  [
+    "ai-agent",
+    t("AI agents", "AI 智能体"),
+    t(
+      "Connect company knowledge and APIs to workflows with human review.",
+      "连接内部知识库和业务接口，在关键步骤保留人工审核。",
+    ),
+  ],
+  [
+    "web-cloud",
+    t("Web & cloud", "网站与云平台"),
+    t(
+      "Build multilingual portals and deploy business applications across regions.",
+      "搭建多语言门户，让业务应用在多个云区域运行。",
+    ),
+  ],
+  [
+    "secure-gateway",
+    t("Secure gateway", "安全网关"),
+    t(
+      "Manage API access, model permissions and request logs in one place.",
+      "集中管理 API 访问、模型权限与请求日志。",
+    ),
+  ],
+  [
+    "chatbots",
+    t("Chatbots", "对话助手"),
+    t(
+      "Answer routine questions and pass complex requests to a person.",
+      "解答常见问题，把复杂请求交给人工团队处理。",
+    ),
+  ],
+];
+const services = [
+  [
+    t("Design", "架构设计"),
+    t(
+      "Map the workflow, define access boundaries and agree on acceptance tests.",
+      "梳理业务流程，明确数据权限、系统接口与验收标准。",
+    ),
+  ],
+  [
+    t("Build", "开发交付"),
+    t(
+      "Connect models to your systems and hand over code, tests and deployment instructions.",
+      "把模型接入现有系统，交付代码、测试与部署文档。",
+    ),
+  ],
+  [
+    t("Operate", "运行维护"),
+    t(
+      "Monitor services, review incidents and test recovery procedures.",
+      "监控服务状态，复盘故障，验证备份与恢复流程。",
+    ),
+  ],
+];
+const repos = [
+  [
+    "rustbox",
+    "RustBox",
+    t(
+      "Linux userspace for agent runtimes",
+      "面向智能体运行环境的 Linux 用户态",
+    ),
+  ],
+  ["ipdb", "IPDB", t("IP address data service", "IP 地址数据服务")],
+  [
+    "adb",
+    "adb",
+    t("Airdb command-line development tool", "Airdb 命令行开发工具"),
+  ],
+];
+const insights = (
+  await getCollection("insights", ({ id }) =>
+    id.startsWith(zh ? "zh-cn/" : "en/"),
+  )
+)
+  .sort((a, b) => a.id.localeCompare(b.id))
+  .slice(0, 3);
+---
+
+<MainLayout
+  title={t(
+    "Airdb | AI agents, cloud infrastructure and open source",
+    "Airdb | AI 智能体、云基础设施与开源软件",
+  )}
+  meta={intro}
+  lang={locale}
+>
+  <div
+    class="home mx-auto max-w-[85rem] text-neutral-900 dark:text-neutral-100"
+  >
+    <section class="hero grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+      <div>
+        <p class="label">{t("Airdb Engineering", "Airdb 工程技术")}</p>
+        <h1 class="mt-5 font-bold tracking-tight">
+          {t("Engineering the", "构建 AI 原生")}<br />
+          <span class="text-[#985000] dark:text-[#f5b842]"
+            >{t("AI-native future", "应用与基础设施")}</span
+          >
+        </h1>
+        <p class="mt-5 max-w-xl text-pretty text-lg">{intro}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="cta" href={path("/products/")}
+            >{t("Explore products", "探索产品")} →</a
+          >
+          <a class="cta outline-link" href={path("/contact/")}
+            >{t("Talk to us", "联系我们")}</a
+          >
+        </div>
+      </div>
+      <Image
+        src={hero}
+        alt=""
+        format="avif"
+        widths={[480, 768, 1080, 1440]}
+        sizes="(min-width:1024px) 46vw, 94vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] w-full rounded-2xl object-cover"
+      />
+    </section>
+
+    <section
+      aria-label={t("Products", "产品")}
+      class="products grid grid-cols-1 gap-x-8 border-y border-neutral-400/40 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      {
+        products.map(([slug, title, desc]) => (
+          <a
+            class="group block py-6 lg:py-9"
+            href={path("/products/" + slug + "/")}
+          >
+            <h2 class="flex items-center justify-between text-xl font-semibold">
+              {title}
+              <span class="arrow" aria-hidden="true">
+                ↗
+              </span>
+            </h2>
+            <p class="mt-2">{desc}</p>
+          </a>
+        ))
+      }
+    </section>
+
+    <RustBoxFeature locale={locale} class="block-space" />
+
+    <section
+      class="block-space grid items-center gap-10 border-t border-neutral-400/40 lg:grid-cols-2 lg:gap-16"
+    >
+      <Image
+        src={architecture}
+        alt=""
+        format="avif"
+        widths={[480, 768, 1080]}
+        sizes="(min-width:1024px) 45vw, 94vw"
+        class="hidden w-full rounded-2xl lg:block"
+      />
+      <div>
+        <p class="label">{t("Engineering services", "工程服务")}</p>
+        <h2 class="heading">
+          {t("From design to operations", "从方案设计到上线运维")}
+        </h2>
+        <dl class="my-7 grid gap-5">
+          {
+            services.map(([name, desc]) => (
+              <div class="grid gap-2 sm:grid-cols-[7rem_1fr]">
+                <>
+                  <dt class="font-semibold">{name}</dt>
+                  <dd>{desc}</dd>
+                </>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="flex flex-wrap gap-x-6 gap-y-3">
+          <a class="link" href={path("/solutions/")}
+            >{t("Solutions", "解决方案")} →</a
+          >
+          <a class="link" href={path("/how-we-work/")}
+            >{t("How we work", "合作流程")} →</a
+          >
+          <a id="pricing" class="link scroll-mt-28" href={path("/pricing/")}
+            >{t("Plans and pricing", "方案与定价")} →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="block-space grid gap-10 border-y border-neutral-400/40 lg:grid-cols-2 lg:gap-16"
+    >
+      <div>
+        <p class="label">GitHub</p>
+        <h2 class="heading">{t("Open source", "开源项目")}</h2>
+        <div class="my-6">
+          {
+            repos.map(([repo, name, desc]) => (
+              <a href={"https://github.com/airdb/" + repo} class="row group">
+                <>
+                  <strong>{name}</strong>
+                  <span class="detail">{desc}</span>
+                  <span class="arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </>
+              </a>
+            ))
+          }
+        </div>
+        <a class="link" href="https://github.com/airdb"
+          >{t("All repositories", "全部代码仓库")} ↗</a
+        >
+      </div>
+      <div>
+        <p class="label">{t("Blog", "博客")}</p>
+        <h2 class="heading">{t("Engineering insights", "技术洞察")}</h2>
+        <div class="my-6">
+          {
+            insights.map(({ id, data }) => (
+              <a href={"/insights/" + id + "/"} class="row group">
+                <>
+                  <strong>{data.title}</strong>
+                  <span class="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </>
+              </a>
+            ))
+          }
+        </div>
+        <a class="link" href={path("/blog/")}
+          >{t("Read the blog", "阅读博客")} →</a
+        >
+      </div>
+    </section>
+
+    <section
+      class="block-space flex flex-wrap items-center justify-between gap-6"
+    >
+      <div>
+        <h2 class="text-3xl font-bold">
+          {t("What are you building?", "聊聊你的项目")}
+        </h2>
+        <p class="mt-3">
+          {
+            t(
+              "Tell us about your workflow, existing systems and timeline.",
+              "告诉我们你要解决的问题、现有系统和计划上线的时间。",
+            )
+          }
+        </p>
+      </div>
+      <a class="cta" href={path("/contact/")}
+        >{t("Start a conversation", "联系我们")} →</a
+      >
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .home {
+    padding-inline: clamp(0px, 2vw, 2rem);
+  }
+  .hero,
+  .block-space {
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+  }
+  h1 {
+    font-size: clamp(2rem, 4.35vw, 4.4rem);
+    line-height: 1.12;
+  }
+  h1:lang(zh) {
+    line-height: 1.22;
+  }
+  .heading {
+    margin-top: 0.8rem;
+    font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  p:not(.label),
+  dd,
+  .detail {
+    color: #505055;
+    line-height: 1.65;
+  }
+  :global(.dark) :is(p:not(.label), dd, .detail) {
+    color: #c1c1c6;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .label::before {
+    content: "";
+    width: 1.7rem;
+    height: 3px;
+    background: #e9a53a;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.25rem;
+    border-radius: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: #19191b;
+    background: #f2af3d;
+  }
+  .cta:hover {
+    background: #ffc764;
+  }
+  .outline-link {
+    background: transparent;
+    color: inherit;
+    border: 1px solid #888;
+  }
+  .outline-link:hover {
+    background: #e9a53a20;
+  }
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #e9a53a;
+    text-underline-offset: 0.35em;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.4rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid #8886;
+  }
+  .arrow {
+    margin-left: auto;
+    font-size: 1.2rem;
+  }
+  .detail {
+    font-size: 0.92rem;
+  }
+  a:hover .arrow,
+  a.link:hover {
+    color: #965000;
+  }
+  :global(.dark) a:hover .arrow,
+  :global(.dark) a.link:hover {
+    color: #ffc764;
+  }
+  @media (max-width: 639px) {
+    .products a + a {
+      border-top: 1px solid #8885;
+    }
+    .cta {
+      padding-inline: 0.85rem;
+      font-size: 0.9rem;
+    }
+    h1:lang(zh) {
+      font-size: clamp(1.9rem, 9vw, 2.6rem);
+    }
+  }
+</style>

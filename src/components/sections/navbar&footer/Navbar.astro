@@ -24,11 +24,12 @@ const homeUrl = Astro.currentLocale === "zh-CN" ? "/zh-cn" : "/";
     <div class="flex items-center justify-between">
       <!-- Brand logo -->
       <a
-        class="flex-none rounded-lg text-xl font-bold outline-none ring-zinc-500 focus-visible:ring dark:ring-zinc-200 dark:focus:outline-none"
+        class="inline-flex items-center gap-2 flex-none rounded-lg text-xl tracking-tight text-neutral-900 dark:text-neutral-100 font-bold outline-none ring-zinc-500 focus-visible:ring dark:ring-zinc-200 dark:focus:outline-none"
         href={homeUrl}
-        aria-label="Brand"
+        aria-label={Astro.currentLocale === "zh-CN" ? "Airdb 首页" : "Airdb home"}
       >
-        <BrandLogo class="h-auto w-24" />
+        <BrandLogo class="size-9" />
+        Airdb
       </a>
       <!-- Collapse toggle for smaller screens -->
       <div class="ml-auto mr-5 md:hidden">
@@ -37,7 +38,7 @@ const homeUrl = Astro.currentLocale === "zh-CN" ? "/zh-cn" : "/";
           class="hs-collapse-toggle flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-neutral-600 transition duration-300 hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-50 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:focus:outline-none"
           data-hs-collapse="#navbar-collapse-with-animation"
           aria-controls="navbar-collapse-with-animation"
-          aria-label="Toggle navigation"
+          aria-label={Astro.currentLocale === "zh-CN" ? "切换导航菜单" : "Toggle navigation"}
         >
           <svg
             class="h-[1.25rem] w-[1.25rem] flex-shrink-0 hs-collapse-open:hidden"
@@ -82,7 +83,7 @@ const homeUrl = Astro.currentLocale === "zh-CN" ? "/zh-cn" : "/";
     >
       <!-- Navigation links container -->
       <div
-        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-7"
+        class="mt-5 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-3 md:gap-y-0 md:ps-3 lg:gap-x-7"
       >
         <!-- Navigation links -->
         {

@@ -42,6 +42,12 @@ const productUrl = getLocalizedPath(rustbox.path, locale);
       >
         {copy.summary}
       </p>
+      <pre
+        class="mt-5 whitespace-pre-wrap break-words rounded-lg bg-neutral-950 p-3 text-xs sm:p-4 sm:text-sm text-yellow-300"><code>{rustbox.command}</code></pre>
+      <a
+        class="mt-3 inline-block text-sm font-semibold text-neutral-800 underline underline-offset-4 dark:text-neutral-200"
+        href={productUrl + "#quick-start"}>{copy.quickStart} →</a
+      >
       <div class="mt-6 flex flex-wrap gap-3">
         <PrimaryCTA title={copy.details} url={productUrl} />
         <SecondaryCTA title={copy.source} url={rustbox.repository} />

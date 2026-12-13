@@ -1,0 +1,29 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import PricingSection from "@components/sections/pricing/PricingSection.astro";
+import FAQ from "@components/sections/misc/FAQ.astro";
+import enPlans from "@data/pricing.json";
+import zhPlans from "@data/zh-cn/pricing.json";
+import enFAQ from "@data/faqs.json";
+import zhFAQ from "@data/zh-cn/faqs.json";
+import type { Locale } from "@/lib/localization";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const zh = locale === "zh-CN";
+const pricing = zh ? zhPlans : enPlans;
+---
+
+<MainLayout
+  title={pricing.title + " | Airdb"}
+  meta={pricing.subTitle}
+  lang={locale}
+>
+  <PricingSection pricing={pricing} />
+  <FAQ
+    title={zh ? "定价与交付常见问题" : "Pricing and delivery FAQ"}
+    faqs={zh ? zhFAQ : enFAQ}
+  />
+</MainLayout>

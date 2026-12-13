@@ -57,4 +57,21 @@ const listing = readFileSync('dist/zh-cn/blog/index.html', 'utf8');
 for (const slug of ['post-1', 'post-2', 'post-3']) {
   assert.ok(listing.includes(`/zh-cn/blog/en/${slug}/`), `${slug}: Chinese listing destination`);
 }
+const productPaths = { a145: 'ai-agent', a765: 'web-cloud', b203: 'secure-gateway', f303: 'chatbots' };
+for (const prefix of ['', '/zh-cn']) {
+  const readPage = (path) => readFileSync(`dist${prefix}${path}/index.html`, 'utf8');
+  const home = readPage('');
+  const pricing = readPage('/pricing');
+  assert.ok(home.includes(`href="${prefix}/pricing/"`), 'Localized pricing link');
+  assert.ok(home.includes(`href="${prefix}/products/rustbox/#quick-start"`), 'RustBox quick start link');
+  assert.ok(readPage('/products/rustbox').includes('id="quick-start"'));
+  assert.equal((pricing.match(/<h1\b/g) ?? []).length, 1, 'Single pricing page heading');
+  assert.ok(pricing.includes(`href="${prefix}/contact"`), 'Localized sales enquiry');
+  for (const [code, slug] of Object.entries(productPaths)) {
+    const target = `${prefix}/products/${slug}/`;
+    assert.ok(home.includes(`href="${target}"`), `Missing homepage link to ${target}`);
+    assert.ok(readPage('/products/' + code).includes(`content="0;url=${target}"`), `Missing redirect to ${target}`);
+    assert.ok(readPage('/products/' + slug).includes('<h1'));
+  }
+}
 console.log(`Verified links across ${files.length} pages, metadata on ${metadataPages} pages, and Chinese blog content.`);

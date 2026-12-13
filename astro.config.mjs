@@ -14,10 +14,20 @@ export default defineConfig({
     domains: ["airdb.com"],
   },
   prefetch: true,
+  redirects: {
+    "/products/a145": "/products/ai-agent/",
+    "/products/a765": "/products/web-cloud/",
+    "/products/b203": "/products/secure-gateway/",
+    "/products/f303": "/products/chatbots/",
+    "/zh-cn/products/a145": "/zh-cn/products/ai-agent/",
+    "/zh-cn/products/a765": "/zh-cn/products/web-cloud/",
+    "/zh-cn/products/b203": "/zh-cn/products/secure-gateway/",
+    "/zh-cn/products/f303": "/zh-cn/products/chatbots/",
+  },
   integrations: [
     sitemap({
+      filter: (page) => !page.includes("404") && !/\/products\/[abf]\d{3}\/?$/.test(page),
       i18n: {
-        filter: (page) => !page.includes("404"),
         defaultLocale: "en", // All urls that don't contain `zh-cn` after `https://airdb.com/` will be treated as default locale, i.e. `en`
         locales: {
           en: "en", // The `defaultLocale` value must present in `locales` keys

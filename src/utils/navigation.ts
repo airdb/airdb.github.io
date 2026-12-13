@@ -3,6 +3,7 @@ const navBarLinks = [
   { name: "Home", url: "/" },
   { name: "Products", url: "/products" },
   { name: "Solutions", url: "/solutions" },
+  { name: "Pricing", url: "/pricing" },
   { name: "Wiki", url: "https://airdb.wiki" },
   { name: "Blog", url: "/blog" },
   { name: "Contact", url: "/contact" },
@@ -12,6 +13,8 @@ const footerLinks = [
   {
     section: "Ecosystem",
     links: [
+      { name: "Pricing", url: "/pricing" },
+      { name: "Airdb Space", url: "https://airdb.space/en/" },
       { name: "Wiki", url: "https://airdb.wiki" },
       { name: "Products & Tools", url: "/products" },
       { name: "Enterprise Solutions", url: "/solutions" },
